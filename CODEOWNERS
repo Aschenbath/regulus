@@ -1,34 +1,34 @@
 # Regulus CODEOWNERS — review routing.
 #
-# Until org membership and team structure are formalised, the @neul-labs
-# org acts as the default reviewer set. As team-specific responsibilities
-# are assigned, replace @neul-labs with team handles.
+# Until esploro-group teams are formalised, @dipankar is the default
+# reviewer. As team-specific responsibilities are assigned, replace
+# @dipankar with team handles.
 
 # Default — everything in the repo
-*                                                    @neul-labs
+*                                                    @dipankar
 
 # Code review by area (placeholders — wire to teams once formed)
-/platform/core/regulus-ai-adk-plugins/               @neul-labs
-/platform/core/regulus-ai-adk-services/              @neul-labs
-/platform/core/regulus-ai-adk-a2a/                   @neul-labs
-/platform/core/regulus-ai-compliance/                @neul-labs
-/platform/core/regulus-ai-governance/                @neul-labs
-/platform/core/regulus-ai-grc-adapters/              @neul-labs
-/platform/starters/                                  @neul-labs
-/platform/cli/                                       @neul-labs
-/platform/gradle-plugin/                             @neul-labs
+/platform/core/regulus-ai-adk-plugins/               @dipankar
+/platform/core/regulus-ai-adk-services/              @dipankar
+/platform/core/regulus-ai-adk-a2a/                   @dipankar
+/platform/core/regulus-ai-compliance/                @dipankar
+/platform/core/regulus-ai-governance/                @dipankar
+/platform/core/regulus-ai-grc-adapters/              @dipankar
+/platform/starters/                                  @dipankar
+/platform/cli/                                       @dipankar
+/platform/gradle-plugin/                             @dipankar
 
 # Release + CI — security-sensitive
-/.github/workflows/                                  @neul-labs
-/build.gradle.kts                                    @neul-labs
-/gradle.properties                                   @neul-labs
-/settings.gradle.kts                                 @neul-labs
-/install.sh                                          @neul-labs
+/.github/workflows/                                  @dipankar
+/build.gradle.kts                                    @dipankar
+/gradle.properties                                   @dipankar
+/settings.gradle.kts                                 @dipankar
+/install.sh                                          @dipankar
 
 # Documentation
-/documentation/                                      @neul-labs
-/docs/decisions/                                     @neul-labs
-/README.md                                           @neul-labs
-/CHANGELOG.md                                        @neul-labs
-/SECURITY.md                                         @neul-labs
-/RELEASING.md                                        @neul-labs
+/documentation/                                      @dipankar
+/docs/decisions/                                     @dipankar
+/README.md                                           @dipankar
+/CHANGELOG.md                                        @dipankar
+/SECURITY.md                                         @dipankar
+/RELEASING.md                                        @dipankar

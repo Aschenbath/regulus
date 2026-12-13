@@ -12,7 +12,7 @@ Regulus ships opinionated starters that make AI agent adoption as simple as addi
 | `regulus-ai-safety-starter` | Safety & resilience | Kill switch, dual-control, data residency, PII redaction |
 | `regulus-ai-evals-client-starter` | Quality gates | Eval service integration, red-team testing |
 
-**Artifact Coordinates**: Group ID `com.neullabs`
+**Artifact Coordinates**: Group ID `group.esploro`
 
 ---
 
@@ -381,10 +381,10 @@ regulus:
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation(platform("com.neullabs:regulus-ai-bom:1.0.0"))
-    implementation("com.neullabs:regulus-ai-agents-spring-boot-starter")
-    implementation("com.neullabs:regulus-ai-safety-starter")
-    implementation("com.neullabs:regulus-ai-governance-starter")
+    implementation(platform("group.esploro:regulus-ai-bom:1.0.0"))
+    implementation("group.esploro:regulus-ai-agents-spring-boot-starter")
+    implementation("group.esploro:regulus-ai-safety-starter")
+    implementation("group.esploro:regulus-ai-governance-starter")
 }
 ```
 
@@ -400,8 +400,8 @@ Teams can create custom starters that depend on the core ones:
 ```kotlin
 // my-domain-starter/build.gradle.kts
 dependencies {
-    api("com.neullabs:regulus-ai-agents-spring-boot-starter")
-    api("com.neullabs:regulus-ai-safety-starter")
+    api("group.esploro:regulus-ai-agents-spring-boot-starter")
+    api("group.esploro:regulus-ai-safety-starter")
     // Add domain-specific dependencies
 }
 ```

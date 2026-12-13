@@ -40,7 +40,7 @@ dependencies {
 }
 
 application {
-    mainClass.set("com.neullabs.regulus.demo.AgentDemo")
+    mainClass.set("group.esploro.regulus.demo.AgentDemo")
 }
 
 tasks.withType<Test> {

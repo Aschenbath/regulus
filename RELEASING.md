@@ -6,7 +6,7 @@ Read it once before the first release; refer back on each subsequent one.
 ## Audience
 
 You're a maintainer with push access to `main` and the ability to manage
-secrets on `github.com/neul-labs/regulus`. If you're a contributor, you
+secrets on `github.com/esploro-group/regulus`. If you're a contributor, you
 don't need this doc — your PR lands on `main`, the maintainer cuts the
 release.
 
@@ -17,10 +17,10 @@ which produces six artefacts in three tiers:
 
 | Tier | Artefact | Where it goes | Secrets required |
 |---|---|---|---|
-| 1 | GitHub Release (Markdown body from CHANGELOG.md + `regulus-cli-X.Y.Z.jar` attached) | `github.com/neul-labs/regulus/releases` | None — uses `GITHUB_TOKEN` |
-| 2 | Reference container image | `ghcr.io/neul-labs/regulus-adk-demo:X.Y.Z` | None — uses `GITHUB_TOKEN` |
-| 3 | Maven Central artefacts (all `com.neullabs:*`) | `central.sonatype.com` → Maven Central | `SONATYPE_USERNAME`, `SONATYPE_PASSWORD`, `SIGNING_KEY`, `SIGNING_PASSWORD` |
-| 3 | Gradle Plugin Portal (`com.neullabs.compliance`) | `plugins.gradle.org` | `GRADLE_PUBLISH_KEY`, `GRADLE_PUBLISH_SECRET` |
+| 1 | GitHub Release (Markdown body from CHANGELOG.md + `regulus-cli-X.Y.Z.jar` attached) | `github.com/esploro-group/regulus/releases` | None — uses `GITHUB_TOKEN` |
+| 2 | Reference container image | `ghcr.io/esploro-group/regulus-adk-demo:X.Y.Z` | None — uses `GITHUB_TOKEN` |
+| 3 | Maven Central artefacts (all `group.esploro:*`) | `central.sonatype.com` → Maven Central | `SONATYPE_USERNAME`, `SONATYPE_PASSWORD`, `SIGNING_KEY`, `SIGNING_PASSWORD` |
+| 3 | Gradle Plugin Portal (`group.esploro.compliance`) | `plugins.gradle.org` | `GRADLE_PUBLISH_KEY`, `GRADLE_PUBLISH_SECRET` |
 
 **Tier 1 + Tier 2 work out of the box.** Tier 3 requires one-time admin
 setup (see below) and is gated in the workflow on the relevant secrets
@@ -44,23 +44,23 @@ itself — it's outside-the-code work.**
 
 ### 1. Sonatype Central Portal — namespace verification
 
-We publish under the `com.neullabs` Maven groupId. The Portal requires
-you to prove ownership of the `neullabs.com` domain.
+We publish under the `group.esploro` Maven groupId. The Portal requires
+you to prove ownership of the `esploro.group` domain.
 
 1. Log in to <https://central.sonatype.com>.
 2. Username menu → **View Namespaces** → **Add Namespace** → enter
-   `com.neullabs`. State becomes "Unverified".
+   `group.esploro`. State becomes "Unverified".
 3. Click **Verify Namespace**. The Portal generates a verification key
    (UUID-shaped string).
-4. At your DNS registrar for `neullabs.com`, add a **TXT record**:
-   - **Host/Name:** `neullabs.com` (the apex — sometimes shown as `@`).
+4. At your DNS registrar for `esploro.group`, add a **TXT record**:
+   - **Host/Name:** `esploro.group` (the apex — sometimes shown as `@`).
    - **Value:** the verification key.
    - **TTL:** default (300s or whatever the registrar suggests).
 5. Back on the Portal, confirm the verification. Propagation typically
    takes minutes; can take a few hours.
 
-You only need the TXT record on the apex `neullabs.com`. Subdomains
-like `docs.neullabs.com` / `regulus.neullabs.com` are unrelated.
+You only need the TXT record on the apex `esploro.group`. Subdomains
+like `docs.esploro.group/regulus` / `regulus.esploro.group` are unrelated.
 
 ### 2. Generate a Portal user token
 
@@ -102,7 +102,7 @@ without needing GPG on the runner.
 
 ### 4. GHCR package permissions (first push only)
 
-The first push to `ghcr.io/neul-labs/regulus-adk-demo` requires the
+The first push to `ghcr.io/esploro-group/regulus-adk-demo` requires the
 package to exist with write access for the `regulus` repository's
 `GITHUB_TOKEN`. GitHub's auto-creation usually works, but for an
 org-level namespace it can fail with `blob upload unknown to registry`
@@ -110,11 +110,11 @@ on the first attempt.
 
 If that happens:
 
-1. Open <https://github.com/orgs/neul-labs/packages> → create the
+1. Open <https://github.com/orgs/esploro-group/packages> → create the
    package manually (push a placeholder image once with an org-admin
    PAT, or use the Packages UI's "create" flow once available).
 2. In the package's "Manage Actions Access" settings, grant the
-   `neul-labs/regulus` repository **Write** access.
+   `esploro-group/regulus` repository **Write** access.
 3. Re-run the failed `ghcr` job from the workflow run page.
 
 After the first successful push the package's permissions persist, so
@@ -177,26 +177,26 @@ Tag-push triggers `release.yml`.
 
 - Watch the GitHub Actions run. All steps should be green or
   conditionally-skipped (Tier 3 steps if their secrets aren't set).
-- Check `github.com/neul-labs/regulus/releases/tag/vX.Y.Z`: the release
+- Check `github.com/esploro-group/regulus/releases/tag/vX.Y.Z`: the release
   page is auto-populated from CHANGELOG.md; the CLI fat jar is
   attached as `regulus-cli-X.Y.Z.jar`.
-- Check `ghcr.io/neul-labs/regulus-adk-demo:X.Y.Z` is reachable
+- Check `ghcr.io/esploro-group/regulus-adk-demo:X.Y.Z` is reachable
   (`docker pull` test).
 - If Tier 3 was enabled:
   - **Maven Central**: check the Deployments tab on the Central Portal
     at <https://central.sonatype.com/publishing/deployments>. With
     `automaticRelease = true` (our default), validation runs and the
     artefacts land in Maven Central. Propagation to
-    `repo1.maven.org/maven2/com/neullabs/...` takes 30 min – 4 h.
-    Namespace landing page: <https://central.sonatype.com/namespace/com.neullabs>.
+    `repo1.maven.org/maven2/group/esploro/...` takes 30 min – 4 h.
+    Namespace landing page: <https://central.sonatype.com/namespace/group.esploro>.
   - **Gradle Plugin Portal**:
-    <https://plugins.gradle.org/plugin/com.neullabs.compliance> —
+    <https://plugins.gradle.org/plugin/group.esploro.compliance> —
     usually live within minutes.
 
 ### 5. Smoke-test the installer
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/neul-labs/regulus/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/esploro-group/regulus/main/install.sh | sh
 ~/.regulus/bin/regulus --version          # should print vX.Y.Z
 ```
 
@@ -264,14 +264,14 @@ Before every tag:
       The nightly workflow tracks the latest version; if `adk-drift`
       issues are open, decide whether to release against the pinned
       version or bump.
-- [ ] **Verify the `com.neullabs` namespace is still verified** at
+- [ ] **Verify the `group.esploro` namespace is still verified** at
       <https://central.sonatype.com/namespaces>. DNS TXT records can
       get deleted; if the namespace shows as Unverified, re-verify
       before tagging.
 - [ ] The funnel pages still mention the correct version in copy-paste
       blocks where they don't auto-link via `{{regulusVersion}}`.
-- [ ] No `Skelf-Research` / `skelfresearch.com` references reintroduced
-      (this is a recurring footgun — `git grep -i skelf` to verify).
+- [ ] No `Skelf-Research` / `neul-labs` / `neullabs.com` references reintroduced
+      (this is a recurring footgun — `git grep -iE "skelf|neul"` to verify).
 - [ ] No `com.regulus.platform` references reintroduced
       (`git grep com.regulus.platform` returns zero).
 - [ ] No `s01.oss.sonatype.org` references reintroduced (OSSRH is gone;

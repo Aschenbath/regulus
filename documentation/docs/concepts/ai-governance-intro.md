@@ -72,9 +72,9 @@ Regulus feeds them.
 
 ## How this maps to the Regulus codebase
 
-- `com.neullabs.regulus.compliance.ComplianceProfile` — what regulations
+- `group.esploro.regulus.compliance.ComplianceProfile` — what regulations
   require (mandatory).
-- `com.neullabs.regulus.governance.GovernanceFramework` — what frameworks
+- `group.esploro.regulus.governance.GovernanceFramework` — what frameworks
   recommend (voluntary).
 - The same Regulus mechanism (e.g. `pii-redaction`) appears in both —
   bound to GDPR Art. 25 *and* to NIST AI RMF GAI-4 *and* to ISO 42001

@@ -117,7 +117,7 @@ jobs:
       - name: Build & push reference container
         run: |
           ./gradlew --no-daemon :examples:adk-vertex-agent-engine-deploy:jib \
-            -Djib.to.image=ghcr.io/neul-labs/regulus-adk-demo \
+            -Djib.to.image=ghcr.io/esploro-group/regulus-adk-demo \
             -PregulusVersion=${{ needs.github-release.outputs.version }}
 
   # ─────────────────────────────────────────────────────────────────────

@@ -24,7 +24,7 @@ mechanism identifiers (`pii-redaction`, `dual-control-kill-switch`,
 `audit-trail`, etc.).
 
 ```java
-package com.neullabs.regulus.governance;
+package group.esploro.regulus.governance;
 
 public interface GovernanceFramework {
     String id();                            // "nist-ai-rmf", "iso-42001"

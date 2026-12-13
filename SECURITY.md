@@ -4,7 +4,7 @@
 
 **Do not open a public GitHub issue for a security vulnerability.**
 
-Email `security@neullabs.com` with:
+Email `hello@esploro.group` with:
 
 - A description of the vulnerability and its impact.
 - Steps to reproduce, ideally with a minimal proof-of-concept.

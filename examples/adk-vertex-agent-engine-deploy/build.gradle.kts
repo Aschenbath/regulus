@@ -33,7 +33,7 @@ dependencies {
 
 jib {
     to {
-        image = "ghcr.io/neul-labs/regulus-adk-demo"
+        image = "ghcr.io/esploro-group/regulus-adk-demo"
         tags = setOf("latest", project.version.toString())
     }
     container {

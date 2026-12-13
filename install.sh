@@ -3,7 +3,7 @@
 # Regulus CLI installer.
 #
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/neul-labs/regulus/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/esploro-group/regulus/main/install.sh | sh
 #
 # What it does:
 #   - downloads the latest regulus-cli.jar to ~/.regulus/bin/
@@ -14,7 +14,7 @@
 set -eu
 
 INSTALL_DIR="${REGULUS_INSTALL_DIR:-$HOME/.regulus/bin}"
-RELEASES_API="https://api.github.com/repos/neul-labs/regulus/releases/latest"
+RELEASES_API="https://api.github.com/repos/esploro-group/regulus/releases/latest"
 
 red()   { printf '\033[31m%s\033[0m\n' "$*"; }
 green() { printf '\033[32m%s\033[0m\n' "$*"; }
@@ -40,7 +40,7 @@ ASSET_URL=$(curl -fsSL "$RELEASES_API" \
 
 if [ -z "$ASSET_URL" ]; then
     red "regulus install: could not find regulus-cli jar in latest release."
-    red "  Visit https://github.com/neul-labs/regulus/releases for manual install."
+    red "  Visit https://github.com/esploro-group/regulus/releases for manual install."
     exit 1
 fi
 
@@ -68,4 +68,4 @@ esac
 echo "Verify:"
 echo "    $INSTALL_DIR/regulus --version"
 echo
-echo "Docs: https://docs.neullabs.com"
+echo "Docs: https://docs.esploro.group/regulus"

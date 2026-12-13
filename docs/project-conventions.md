@@ -157,8 +157,8 @@ docs/
 - **Gradle Modules**: `regulus-ai-{feature}[-{variant}]`
   - Examples: `regulus-ai-agents-spring-boot-starter`, `regulus-ai-policy`, `regulus-ai-dsl-kotlin`
 
-- **Packages**: `com.neullabs.regulus.{module}.{component}`
-  - Examples: `com.neullabs.regulus.policy.guards`, `com.neullabs.regulus.agents.planners`
+- **Packages**: `group.esploro.regulus.{module}.{component}`
+  - Examples: `group.esploro.regulus.policy.guards`, `group.esploro.regulus.agents.planners`
 
 ---
 
@@ -278,7 +278,7 @@ Every documentation file should include:
 src/
 ├── main/
 │   ├── java/
-│   │   └── com/neullabs/regulus/{module}/
+│   │   └── group/esploro/regulus/{module}/
 │   │       ├── config/          # Spring configuration classes
 │   │       ├── model/           # Domain models and DTOs
 │   │       ├── service/         # Business logic

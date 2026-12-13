@@ -11,8 +11,8 @@ quickstart](adk-quickstart.md) — or an existing app of your own.
 ## 1. Add the dependencies
 
 ```kotlin
-implementation(platform("com.neullabs:regulus-ai-bom:0.1.0"))
-implementation("com.neullabs:regulus-ai-adk-spring-boot-starter")
+implementation(platform("group.esploro:regulus-ai-bom:0.1.0"))
+implementation("group.esploro:regulus-ai-adk-spring-boot-starter")
 ```
 
 ## 2. Add the configuration

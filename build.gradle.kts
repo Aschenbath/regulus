@@ -10,11 +10,11 @@ plugins {
     kotlin("jvm") version "2.2.0" apply false
 }
 
-group = "com.neullabs"
+group = "group.esploro"
 version = providers.gradleProperty("regulusVersion").getOrElse("0.1.0-SNAPSHOT")
 
 allprojects {
-    group = "com.neullabs"
+    group = "group.esploro"
     version = rootProject.version
 
     repositories {
@@ -66,13 +66,13 @@ subprojects {
             publishToMavenCentral(automaticRelease = true)
             signAllPublications()
 
-            coordinates("com.neullabs", project.name, project.version.toString())
+            coordinates("group.esploro", project.name, project.version.toString())
 
             pom {
                 name.set("Regulus — ${project.name}")
                 description.set("EU & UK compliance plane for Google ADK — module: ${project.name}")
                 inceptionYear.set("2026")
-                url.set("https://github.com/neul-labs/regulus")
+                url.set("https://github.com/esploro-group/regulus")
                 licenses {
                     license {
                         name.set("MIT License")
@@ -82,15 +82,15 @@ subprojects {
                 }
                 developers {
                     developer {
-                        id.set("neul-labs")
-                        name.set("Neul Labs")
-                        email.set("opensource@neullabs.com")
+                        id.set("esploro-group")
+                        name.set("Esploro")
+                        email.set("hello@esploro.group")
                     }
                 }
                 scm {
-                    connection.set("scm:git:git@github.com:neul-labs/regulus.git")
-                    developerConnection.set("scm:git:git@github.com:neul-labs/regulus.git")
-                    url.set("https://github.com/neul-labs/regulus")
+                    connection.set("scm:git:git@github.com:esploro-group/regulus.git")
+                    developerConnection.set("scm:git:git@github.com:esploro-group/regulus.git")
+                    url.set("https://github.com/esploro-group/regulus")
                 }
             }
         }

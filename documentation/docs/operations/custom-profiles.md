@@ -12,7 +12,7 @@ cover yet — or a tenant-bespoke variation of one we do.
 
 ## The shape
 
-Implement `com.neullabs.regulus.compliance.ComplianceProfile`:
+Implement `group.esploro.regulus.compliance.ComplianceProfile`:
 
 ```java
 public final class MyCustomProfile implements ComplianceProfile {
@@ -74,7 +74,7 @@ ComplianceProfile regulusComplianceProfile(List<ComplianceProfile> all) {
 ## Documenting
 
 If you publish the profile, write a page following the 12-section
-template (see [ADR-009](https://github.com/neul-labs/regulus/blob/main/docs/decisions/ADR-009-regtech-as-product-docs.md)).
+template (see [ADR-009](https://github.com/esploro-group/regulus/blob/main/docs/decisions/ADR-009-regtech-as-product-docs.md)).
 The Concepts pages already cover the vocabulary you'll need.
 
 ## Contributing upstream
@@ -87,4 +87,4 @@ particularly interested in:
   financial services).
 - Updated profiles when underlying regulations amend.
 
-See [CONTRIBUTING](https://github.com/neul-labs/regulus/blob/main/CONTRIBUTING.md).
+See [CONTRIBUTING](https://github.com/esploro-group/regulus/blob/main/CONTRIBUTING.md).

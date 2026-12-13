@@ -1,4 +1,4 @@
-com.neullabs.regulus.agents.autoconfigure.AiAgentsAutoConfiguration
-com.neullabs.regulus.agents.mcp.server.McpServerAutoConfiguration
-com.neullabs.regulus.agents.a2a.A2aAutoConfiguration
-com.neullabs.regulus.agents.security.SecurityAutoConfiguration
+group.esploro.regulus.agents.autoconfigure.AiAgentsAutoConfiguration
+group.esploro.regulus.agents.mcp.server.McpServerAutoConfiguration
+group.esploro.regulus.agents.a2a.A2aAutoConfiguration
+group.esploro.regulus.agents.security.SecurityAutoConfiguration

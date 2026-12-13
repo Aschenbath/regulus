@@ -6,6 +6,15 @@ API may change between minor versions.
 
 ## [Unreleased]
 
+### Changed
+
+- **Moved to Esploro.** The repository is now `esploro-group/regulus`. The Maven
+  groupId, Java packages and Gradle plugin id move from `com.neullabs` to
+  `group.esploro` (for example `group.esploro.regulus.compliance.ComplianceProfiles`
+  and plugin id `group.esploro.compliance`). Nothing had been published under
+  `com.neullabs`, so no artefact coordinates change for users of the v0.2.1 CLI jar.
+  Docs move to `docs.esploro.group/regulus/` and the site to `regulus.esploro.group`.
+
 ## [0.2.1] — 2026-05-26
 
 Patch release fixing two CI-breakers discovered after the `v0.2.0` merge.
@@ -308,7 +317,7 @@ configured adapters per framework binding.
 - `.github/workflows/release.yml` runs Sonatype OSSRH publish, Gradle
   Plugin Portal publish, and Jib push to GHCR on `v*` tag.
 - `install.sh` at repo root: curl-piped installer for the CLI fat jar.
-  `curl -fsSL https://raw.githubusercontent.com/neul-labs/regulus/main/install.sh | sh`
+  `curl -fsSL https://raw.githubusercontent.com/esploro-group/regulus/main/install.sh | sh`
 
 ### Repository conventions
 
@@ -365,7 +374,7 @@ Greenfield release. Users coming from the LangChain4j-only path (the
 demoted `regulus-ai-llm` module): see
 [Reference → Migration from LangChain4j](https://docs.neullabs.com/reference/migration-langchain4j/).
 
-[Unreleased]: https://github.com/neul-labs/regulus/compare/v0.2.1...HEAD
-[0.2.1]: https://github.com/neul-labs/regulus/releases/tag/v0.2.1
-[0.2.0]: https://github.com/neul-labs/regulus/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/neul-labs/regulus/releases/tag/v0.1.0
+[Unreleased]: https://github.com/esploro-group/regulus/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/esploro-group/regulus/releases/tag/v0.2.1
+[0.2.0]: https://github.com/esploro-group/regulus/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/esploro-group/regulus/releases/tag/v0.1.0

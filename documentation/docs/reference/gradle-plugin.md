@@ -1,10 +1,10 @@
-# Gradle plugin (`com.neullabs.compliance`)
+# Gradle plugin (`group.esploro.compliance`)
 
 Apply:
 
 ```kotlin
 plugins {
-    id("com.neullabs.compliance") version "0.1.0"
+    id("group.esploro.compliance") version "0.1.0"
 }
 
 regulusCompliance {

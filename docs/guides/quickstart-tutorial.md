@@ -57,12 +57,12 @@ repositories {
 
 dependencies {
     // Regulus Platform BOM
-    implementation(platform("com.neullabs:regulus-ai-bom:1.0.0"))
+    implementation(platform("group.esploro:regulus-ai-bom:1.0.0"))
 
     // Core starters
-    implementation("com.neullabs:regulus-ai-agents-spring-boot-starter")
-    implementation("com.neullabs:regulus-ai-safety-starter")
-    implementation("com.neullabs:regulus-ai-governance-starter")
+    implementation("group.esploro:regulus-ai-agents-spring-boot-starter")
+    implementation("group.esploro:regulus-ai-safety-starter")
+    implementation("group.esploro:regulus-ai-governance-starter")
 
     // Spring Boot
     implementation("org.springframework.boot:spring-boot-starter-web")
@@ -217,7 +217,7 @@ logging:
 ```java
 package com.acmebank.mortgage;
 
-import com.neullabs.regulus.agents.annotation.EnableAiAgents;
+import group.esploro.regulus.agents.annotation.EnableAiAgents;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -242,12 +242,12 @@ public class MortgageAdviserApplication {
 ```java
 package com.acmebank.mortgage.agent;
 
-import com.neullabs.regulus.agents.annotation.Agent;
-import com.neullabs.regulus.agents.annotation.Tool;
-import com.neullabs.regulus.governance.annotation.ModelArtefact;
-import com.neullabs.regulus.governance.annotation.RequireLEI;
-import com.neullabs.regulus.governance.annotation.RequirePurposeCode;
-import com.neullabs.regulus.llm.LlmClient;
+import group.esploro.regulus.agents.annotation.Agent;
+import group.esploro.regulus.agents.annotation.Tool;
+import group.esploro.regulus.governance.annotation.ModelArtefact;
+import group.esploro.regulus.governance.annotation.RequireLEI;
+import group.esploro.regulus.governance.annotation.RequirePurposeCode;
+import group.esploro.regulus.llm.LlmClient;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -477,9 +477,9 @@ public class MortgageAdviserAgent {
 package com.acmebank.mortgage.mcp;
 
 import com.acmebank.mortgage.agent.MortgageAdviserAgent;
-import com.neullabs.regulus.agents.mcp.server.McpTool;
-import com.neullabs.regulus.agents.mcp.server.McpToolHandler;
-import com.neullabs.regulus.agents.mcp.server.McpToolResult;
+import group.esploro.regulus.agents.mcp.server.McpTool;
+import group.esploro.regulus.agents.mcp.server.McpToolHandler;
+import group.esploro.regulus.agents.mcp.server.McpToolResult;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;

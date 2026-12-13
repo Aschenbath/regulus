@@ -15,9 +15,9 @@ Regulus supports two DSL formats for agent configuration:
 
 ```kotlin
 // src/main/kotlin/com/example/AgentConfig.kt
-import com.neullabs.regulus.dsl.agent
-import com.neullabs.regulus.dsl.tool
-import com.neullabs.regulus.dsl.policy
+import group.esploro.regulus.dsl.agent
+import group.esploro.regulus.dsl.tool
+import group.esploro.regulus.dsl.policy
 
 val customerSupportAgent = agent("customer-support") {
     description = "Customer support agent for banking inquiries"

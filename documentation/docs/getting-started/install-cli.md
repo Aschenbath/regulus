@@ -6,7 +6,7 @@ install paths; pick whichever your environment likes.
 ## One-line installer (recommended)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/neul-labs/regulus/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/esploro-group/regulus/main/install.sh | sh
 ```
 
 What it does:
@@ -27,7 +27,7 @@ regulus --version
 If you'd rather not pipe a script to `sh`:
 
 1. Grab the latest release jar from
-   <https://github.com/neul-labs/regulus/releases>.
+   <https://github.com/esploro-group/regulus/releases>.
 2. Save it as `regulus-cli.jar`.
 3. Run it with `java -jar regulus-cli.jar init my-agent ...`.
 
@@ -42,7 +42,7 @@ regulus() { java -jar "$HOME/regulus-cli.jar" "$@"; }
 If you're already in the Regulus repo:
 
 ```bash
-git clone https://github.com/neul-labs/regulus.git
+git clone https://github.com/esploro-group/regulus.git
 cd regulus
 ./gradlew :platform:cli:regulus-cli:shadowJar
 
@@ -60,7 +60,7 @@ equivalent task:
 ```kotlin
 // build.gradle.kts
 plugins {
-    id("com.neullabs.compliance") version "0.1.0"
+    id("group.esploro.compliance") version "0.1.0"
 }
 ```
 

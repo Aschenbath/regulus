@@ -14,15 +14,15 @@ and what UX to mirror.
 Three primary channels, in priority order:
 
 1. **Maven Central** — the only thing that matters for Java/Kotlin/Spring
-   Boot consumers. Coordinates `com.neullabs:*`. Sonatype OSSRH
+   Boot consumers. Coordinates `group.esploro:*`. Sonatype OSSRH
    staging with auto-release on `v*` tag.
 
-2. **Gradle Plugin Portal** — plugin ID `com.neullabs.compliance`. UX
+2. **Gradle Plugin Portal** — plugin ID `group.esploro.compliance`. UX
    mirrors ADK's own `maven_plugin/` module so the cross-toolchain story
    is symmetric.
 
 3. **GitHub Container Registry** — reference container image for the
-   Vertex deploy example at `ghcr.io/neul-labs/regulus-adk-demo`.
+   Vertex deploy example at `ghcr.io/esploro-group/regulus-adk-demo`.
 
 Plus a mirror to GitHub Packages for users who prefer that.
 
@@ -46,7 +46,7 @@ Plus a mirror to GitHub Packages for users who prefer that.
 
 ## Pre-release admin
 
-- Sonatype OSSRH namespace verification for `com.neullabs`
+- Sonatype OSSRH namespace verification for `group.esploro`
   (DNS TXT or GitHub-repo verification).
 - GPG signing key generated and exposed to CI.
 - Gradle Plugin Portal API key.

@@ -1,0 +1,10 @@
+/**
+ * Regulus envelope for ADK's A2A (Agent-to-Agent) protocol primitives.
+ *
+ * <p>{@link group.esploro.regulus.adk.a2a.RegulusAgentExecutor} guards inbound
+ * JSON-RPC calls; {@link group.esploro.regulus.adk.a2a.RegulusRemoteA2AAgent}
+ * guards outbound calls. Together they ensure that every agent hop — local or
+ * cross-organisation — passes through the same policy, privacy, audit, and
+ * kill-switch envelope as a direct invocation.
+ */
+package group.esploro.regulus.adk.a2a;

@@ -43,7 +43,7 @@ tasks.shadowJar {
     mergeServiceFiles()
     manifest {
         attributes(mapOf(
-            "Main-Class" to "com.neullabs.regulus.cli.RegulusCli",
+            "Main-Class" to "group.esploro.regulus.cli.RegulusCli",
             "Implementation-Version" to project.version
         ))
     }

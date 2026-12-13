@@ -1,10 +1,10 @@
 site_name: Regulus
 site_description: The EU & UK compliance plane for Google ADK — drop-in plugins, service extensions, and regulation profiles for AI agents on Google's Agent Development Kit.
-site_author: Neul Labs
-site_url: https://docs.neullabs.com/regulus/
+site_author: Esploro
+site_url: https://docs.esploro.group/regulus/
 
-repo_name: neul-labs/regulus
-repo_url: https://github.com/neul-labs/regulus
+repo_name: esploro-group/regulus
+repo_url: https://github.com/esploro-group/regulus
 edit_uri: edit/main/documentation/docs/
 
 theme:
@@ -81,7 +81,7 @@ markdown_extensions:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/neul-labs/regulus
+      link: https://github.com/esploro-group/regulus
   generator: false
 
 extra_css:

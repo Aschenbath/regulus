@@ -19,13 +19,13 @@ dependencies {
 }
 
 gradlePlugin {
-    website = "https://github.com/neul-labs/regulus"
-    vcsUrl = "https://github.com/neul-labs/regulus.git"
+    website = "https://github.com/esploro-group/regulus"
+    vcsUrl = "https://github.com/esploro-group/regulus.git"
 
     plugins {
         create("regulusCompliance") {
-            id = "com.neullabs.compliance"
-            implementationClass = "com.neullabs.regulus.gradle.RegulusCompliancePlugin"
+            id = "group.esploro.compliance"
+            implementationClass = "group.esploro.regulus.gradle.RegulusCompliancePlugin"
             displayName = "Regulus Compliance Gradle Plugin"
             description = "Build-time checks and codegen for ADK agents using the Regulus EU+UK compliance plane."
             tags = listOf("adk", "ai", "compliance", "gdpr", "eu-ai-act", "fca", "regtech")

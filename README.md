@@ -2,9 +2,7 @@
 
 [![Java 21](https://img.shields.io/badge/Java-21-orange)](https://openjdk.org/projects/jdk/21/)
 [![ADK 1.2.0](https://img.shields.io/badge/Google%20ADK-1.2.0-blue)](https://github.com/google/adk-java)
-[![Maven Central](https://img.shields.io/maven-central/v/com.neullabs/regulus-ai-adk-plugins.svg)](https://central.sonatype.com/namespace/com.neullabs)
-[![Gradle Plugin Portal](https://img.shields.io/gradle-plugin-portal/v/com.neullabs.compliance)](https://plugins.gradle.org/plugin/com.neullabs.compliance)
-[![Docs](https://img.shields.io/badge/docs-docs.neullabs.com-blueviolet)](https://docs.neullabs.com)
+[![Docs](https://img.shields.io/badge/docs-docs.esploro.group-blueviolet)](https://docs.esploro.group/regulus)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 # Where Google ADK ends, regulated builds begin.
@@ -12,7 +10,7 @@
 Google ADK ships AI agents. **Regulus ships AI agents your regulator
 accepts.**
 
-**[Website](https://regulus.neullabs.com)** · **[Docs](https://docs.neullabs.com/regulus)** · **[GitHub](https://github.com/neul-labs/regulus)**
+**[Website](https://regulus.esploro.group)** · **[Docs](https://docs.esploro.group/regulus/)** · **[GitHub](https://github.com/esploro-group/regulus)**
 
 ---
 
@@ -37,7 +35,7 @@ That's the funnel. Three checkpoints, no slides.
 
 ```bash
 # Install the CLI:
-curl -fsSL https://raw.githubusercontent.com/neul-labs/regulus/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/esploro-group/regulus/main/install.sh | sh
 
 # Scaffold a compliant ADK agent:
 regulus init my-agent \
@@ -76,7 +74,7 @@ Writing those properly is a quarter of engineering time. Writing them
 badly is worse than not doing it at all — a bad audit trail is a
 discoverable artefact in an enforcement action. Regulus is the bridge.
 
-[**→ Why Regulus** — the full version of this story](https://docs.neullabs.com/why-regulus/)
+[**→ Why Regulus** — the full version of this story](https://docs.esploro.group/regulus/why-regulus/)
 
 ## Before / after
 
@@ -117,7 +115,7 @@ regulus:
     model-risk:  { tenant-tier: STANDARD }
 ```
 
-[**→ Show me — the diff** with audit-event sample](https://docs.neullabs.com/show-me/)
+[**→ Show me — the diff** with audit-event sample](https://docs.esploro.group/regulus/show-me/)
 
 ## What the auditor sees
 
@@ -164,7 +162,7 @@ SAR from it. Your security architect verifies the chain offline with
 - **CLI + Gradle plugin** — scaffold, doctor, compliance scan, coverage matrix, audit verify.
 
 Full mapping (regulation × framework × control × ADK hook) at the
-[coverage matrix](https://docs.neullabs.com/compliance/coverage-matrix/).
+[coverage matrix](https://docs.esploro.group/regulus/compliance/coverage-matrix/).
 
 ## Built for regulated enterprises
 
@@ -198,7 +196,7 @@ internal audit, or an external assessor will ask on day one.
 - **Clear security model + threat model.** What Regulus defends
   against, what it doesn't, where the trust boundaries are, what
   happens when each one breaks — all documented at
-  [Security architecture](https://docs.neullabs.com/advanced/security-architecture/).
+  [Security architecture](https://docs.esploro.group/regulus/advanced/security-architecture/).
 
 The architecture is one canonical primitive with replaceable adapters,
 not a grab-bag of per-protocol code paths. That is what keeps the
@@ -208,11 +206,11 @@ compliance story coherent as the protocol mix shifts under you.
 
 | You are… | Start here |
 |---|---|
-| **An engineer** new to Regulus | [Why Regulus](https://docs.neullabs.com/why-regulus/) → [Show me](https://docs.neullabs.com/show-me/) → [Install the CLI](https://docs.neullabs.com/getting-started/install-cli/) |
-| **A security architect / enterprise IT** | [Security model](https://docs.neullabs.com/concepts/security-model/) → [Security architecture](https://docs.neullabs.com/advanced/security-architecture/) → [Production hardening](https://docs.neullabs.com/advanced/production-hardening/) |
-| **A governance leader** (CISO / CAIO / CRO / 2L / 3L) | [Governance overview](https://docs.neullabs.com/governance/) → [Three Lines of Defence](https://docs.neullabs.com/governance/three-lines/) → [GRC integration](https://docs.neullabs.com/governance/grc/) |
-| **Preparing for ISO 42001 certification** | [ISO/IEC 42001](https://docs.neullabs.com/governance/frameworks/iso-42001/) → [Audit walkthrough](https://docs.neullabs.com/compliance/audit-walkthrough/) → [Program operating model](https://docs.neullabs.com/governance/program-operating-model/) |
-| **New to regulatory vocabulary** | [Concepts → What is regtech?](https://docs.neullabs.com/concepts/regtech-intro/) → [Concepts → What is AI governance?](https://docs.neullabs.com/concepts/ai-governance-intro/) → [Glossary](https://docs.neullabs.com/concepts/glossary/) |
+| **An engineer** new to Regulus | [Why Regulus](https://docs.esploro.group/regulus/why-regulus/) → [Show me](https://docs.esploro.group/regulus/show-me/) → [Install the CLI](https://docs.esploro.group/regulus/getting-started/install-cli/) |
+| **A security architect / enterprise IT** | [Security model](https://docs.esploro.group/regulus/concepts/security-model/) → [Security architecture](https://docs.esploro.group/regulus/advanced/security-architecture/) → [Production hardening](https://docs.esploro.group/regulus/advanced/production-hardening/) |
+| **A governance leader** (CISO / CAIO / CRO / 2L / 3L) | [Governance overview](https://docs.esploro.group/regulus/governance/) → [Three Lines of Defence](https://docs.esploro.group/regulus/governance/three-lines/) → [GRC integration](https://docs.esploro.group/regulus/governance/grc/) |
+| **Preparing for ISO 42001 certification** | [ISO/IEC 42001](https://docs.esploro.group/regulus/governance/frameworks/iso-42001/) → [Audit walkthrough](https://docs.esploro.group/regulus/compliance/audit-walkthrough/) → [Program operating model](https://docs.esploro.group/regulus/governance/program-operating-model/) |
+| **New to regulatory vocabulary** | [Concepts → What is regtech?](https://docs.esploro.group/regulus/concepts/regtech-intro/) → [Concepts → What is AI governance?](https://docs.esploro.group/regulus/concepts/ai-governance-intro/) → [Glossary](https://docs.esploro.group/regulus/concepts/glossary/) |
 
 ## How it plugs into ADK
 
@@ -239,10 +237,10 @@ learn.
 
 ## Distribution
 
-- **Maven Central** — `com.neullabs:*`.
-- **Gradle Plugin Portal** — `com.neullabs.compliance`.
-- **GitHub Releases** — `regulus-cli.jar`.
-- **GitHub Container Registry** — `ghcr.io/neul-labs/regulus-adk-demo`.
+- **GitHub Releases** — `regulus-cli.jar` (current: v0.2.1).
+- **Maven Central** — `group.esploro:*`. Not published yet; see [RELEASING.md](RELEASING.md).
+- **Gradle Plugin Portal** — `group.esploro.compliance`. Not published yet.
+- **GitHub Container Registry** — `ghcr.io/esploro-group/regulus-adk-demo`.
 
 ## Contributing
 
@@ -262,14 +260,13 @@ picked the seams they ship.
 Shipped 20 March 2026, ten days ahead of ADK Java 1.0 GA. Tracking ADK
 releases since.
 
-## Part of the Neul Labs toolchain
+## Part of Esploro
 
-Part of the [Neul Labs](https://www.neullabs.com) agent-infrastructure toolchain:
+Regulus is built by [Esploro](https://www.esploro.group), which does evidence-first investment
+research and open-sources the tools it builds to do it.
 
-| Project | Description |
-| --- | --- |
-| [agentvfs](https://agentvfs.neullabs.com) | Workspace runtime and execution boundary for AI agents. |
-| [memorg](https://memorg.neullabs.com) | Give your LLM a memory that actually works. |
-| [ormai](https://ormai.neullabs.com) | Give your AI agents database access without the risk — safe text-to-SQL. |
-| [mcp-pay](https://mcp-pay.neullabs.com) | Payment awareness layer for MCP (Model Context Protocol). |
-| [closegate](https://closegate.neullabs.com) | The policy chokepoint for finance AI agents. |
+| Project | What it does |
+|---|---|
+| [closegate](https://github.com/esploro-group/closegate) | The policy chokepoint for finance AI agents: one policy gate with segregation of duties, materiality rules, human sign-off and an append-only audit log. MCP server included. |
+| [bondfoundry](https://github.com/esploro-group/bondfoundry) | An AI assistant for the buy-side fixed-income desk: bond pricing and risk, FIX order checks, and policy-gated MCP tools mapped to the FINOS AI Governance Framework v2.0. |
+| [sigc](https://github.com/esploro-group/sigc) | The quant's compiler: write an alpha idea in a small signal language, then backtest it and run it in production on the same Rust runtime. |
