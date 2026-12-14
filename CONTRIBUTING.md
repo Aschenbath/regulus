@@ -76,7 +76,7 @@ Key documentation:
 - `docs/project-conventions.md` - Project structure, naming, standards
 - `docs/architecture.md` - System architecture overview
 - `docs/developer-checklist.md` - End-to-end development guide
-- `docs/product-roadmap.md` - Platform evolution roadmap
+- The README's [Roadmap](README.md#roadmap) section and the [milestones](https://github.com/esploro-group/regulus/milestones) - where the project is going
 
 ## Development Setup
 

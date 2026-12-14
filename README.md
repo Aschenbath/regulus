@@ -55,6 +55,33 @@ built and tested; some is not wired up yet. Please read this before evaluating i
   GHCR demo image. Until the first release, build from source (below). See
   [#6](https://github.com/esploro-group/regulus/issues/6) and [RELEASING.md](RELEASING.md).
 
+## Roadmap
+
+Planned work is grouped into [milestones](https://github.com/esploro-group/regulus/milestones) and
+tracked on the [roadmap board](https://github.com/orgs/esploro-group/projects/1).
+
+- **[0.3: controls that run inside ADK](https://github.com/esploro-group/regulus/milestone/1).**
+  The controls run through real ADK callbacks
+  ([#4](https://github.com/esploro-group/regulus/issues/4); design in
+  [Discussions #19](https://github.com/esploro-group/regulus/discussions/19)), on a current ADK
+  version ([#9](https://github.com/esploro-group/regulus/issues/9),
+  [#10](https://github.com/esploro-group/regulus/issues/10)), with a quickstart that works
+  ([#6](https://github.com/esploro-group/regulus/issues/6)) and signed cross-org A2A calls
+  ([#22](https://github.com/esploro-group/regulus/issues/22)).
+- **[0.4: an audit trail and evidence you can rely on](https://github.com/esploro-group/regulus/milestone/2).**
+  A durable, append-only audit chain ([#31](https://github.com/esploro-group/regulus/issues/31)) with per-event signatures
+  ([#23](https://github.com/esploro-group/regulus/issues/23)), regulation profiles as versioned
+  data with sources ([#32](https://github.com/esploro-group/regulus/issues/32)), reliable delivery to GRC tools ([#33](https://github.com/esploro-group/regulus/issues/33)), OpenTelemetry GenAI
+  conventions ([#34](https://github.com/esploro-group/regulus/issues/34)), an evidence pack for auditors ([#35](https://github.com/esploro-group/regulus/issues/35)) and measured per-call overhead
+  ([#36](https://github.com/esploro-group/regulus/issues/36)).
+- **[Later](https://github.com/esploro-group/regulus/milestone/3).** A policy language behind
+  `PolicyDecider` ([#37](https://github.com/esploro-group/regulus/issues/37)) and identity adapters for service callers ([#38](https://github.com/esploro-group/regulus/issues/38)).
+
+Issues labelled
+[`roadmap`](https://github.com/esploro-group/regulus/issues?q=is%3Aissue+is%3Aopen+label%3Aroadmap)
+are larger pieces that are good to own end to end. Each lists design questions to settle in
+[Discussions](https://github.com/esploro-group/regulus/discussions/categories/ideas) before coding.
+
 ## Quickstart: build from source
 
 You need JDK 21 and git. No local JDK? Every Gradle command below also runs in Docker; see

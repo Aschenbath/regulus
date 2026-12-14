@@ -32,4 +32,4 @@ Regulus aims to make agent development as frictionless as modern Python framewor
 
 - Track number of onboarded teams, eval pass rates, policy violations, and mean time to fix guardrail breaches.
 - Use metrics to prioritise future platform investments (additional starters, tooling, or governance automation).
-- Platform evolution roadmap, including developer experience enhancements, is detailed in `docs/product-roadmap.md`.
+- The current roadmap is in the README's Roadmap section and the GitHub milestones (https://github.com/esploro-group/regulus/milestones).

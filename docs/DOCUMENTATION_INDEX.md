@@ -70,10 +70,10 @@ Running and maintaining the platform in production:
 
 Understanding the product roadmap and planning:
 
-- [Product Roadmap](planning/product-roadmap.md) - Complete platform evolution plan (37+ weeks)
-- [Rollout Plan](planning/rollout-plan.md) - Initial 12-week delivery plan
+- [Product Roadmap](planning/product-roadmap.md) - Points to the current roadmap (README and GitHub milestones)
+- [Rollout Plan](planning/rollout-plan.md) - Historical: the original 12-week delivery plan
 - [ADK Compatibility Plan](planning/ADK_COMPATIBILITY_PLAN.md) - **PRIMARY** 4-week plan for Google ADK interoperability
-- [Gap Closure Plan](planning/GAP_CLOSURE_PLAN.md) - Full gap analysis (reference for future phases)
+- [Gap Closure Plan](planning/GAP_CLOSURE_PLAN.md) - Historical gap analysis
 - [UK FS Modules](planning/uk-fs-modules.md) - Domain-specific extensions
 
 ### For AI Coding Agents
@@ -148,9 +148,9 @@ If you're an AI agent (like Claude Code) contributing to this project:
 
 | Document | Description | Audience |
 |----------|-------------|----------|
-| [Product Roadmap](planning/product-roadmap.md) | 37+ week platform evolution plan | Product, Leadership |
-| [Rollout Plan](planning/rollout-plan.md) | Initial 12-week delivery plan (Phase 0) | Engineering, Product |
-| [Gap Closure Plan](planning/GAP_CLOSURE_PLAN.md) | Concrete tasks to close UK FS adoption gaps | Engineering, Product |
+| [Product Roadmap](planning/product-roadmap.md) | Points to the current roadmap (README and GitHub milestones) | Everyone |
+| [Rollout Plan](planning/rollout-plan.md) | Historical: initial 12-week delivery plan | Engineering, Product |
+| [Gap Closure Plan](planning/GAP_CLOSURE_PLAN.md) | Historical gap analysis | Engineering, Product |
 | [UK FS Modules](planning/uk-fs-modules.md) | Domain-specific starter modules | Product, Architects |
 
 ### AI Agent Work Tracking

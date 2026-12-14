@@ -1,5 +1,9 @@
 # Rollout Plan
 
+> **Historical document.** This plan predates the December 2026 review and does not describe the
+> current state or plans. For those, see [Project status](../../documentation/docs/status.md) and the
+> README's [Roadmap](../../README.md#roadmap) section.
+
 Regulus delivery spans twelve weeks, focusing first on scaffolding and governance, then on interoperability and resilience. Adjust dates based on team capacity and dependency readiness.
 
 > **Note**: This rollout plan covers the initial 12-week delivery (Phase 0). For the complete platform evolution including documentation, operational maturity, and advanced features, see `./product-roadmap.md`.

@@ -1,5 +1,9 @@
 # Regulus AI Platform - Gap Closure Plan
 
+> **Historical document.** This plan predates the December 2026 review and does not describe the
+> current state or plans. For those, see [Project status](../../documentation/docs/status.md) and the
+> README's [Roadmap](../../README.md#roadmap) section.
+
 ## Purpose
 
 This document provides a **concrete, actionable plan** to close the gaps identified in the UK Financial Services adoption assessment. Unlike the aspirational roadmap, this document maps directly to code that needs to be written.
