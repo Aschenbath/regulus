@@ -1,9 +1,57 @@
 # Install the CLI
 
-The `regulus` CLI is a single fat jar plus a tiny shell shim. Three
-install paths; pick whichever your environment likes.
+The `regulus` CLI is a single fat jar plus a tiny shell shim.
 
-## One-line installer (recommended)
+!!! warning "Until the first Maven Central release, build from source"
+    Regulus is not on Maven Central yet, and the released CLI jar (v0.2.1)
+    predates the move to `group.esploro`: projects it scaffolds depend on
+    `com.neullabs` coordinates that were never published, so they do not
+    build. Use the build-from-source route below. See
+    [Project status](../status.md) and
+    [#6](https://github.com/esploro-group/regulus/issues/6).
+
+## Build from source (works today)
+
+You need JDK 21 and git.
+
+```bash
+git clone https://github.com/esploro-group/regulus.git
+cd regulus
+./gradlew --no-daemon build -x :platform:core:regulus-ai-persistence:test
+./gradlew publishToMavenLocal          # installs group.esploro:*:0.2.0-SNAPSHOT into ~/.m2
+./gradlew :platform:cli:regulus-cli:shadowJar
+
+java -jar platform/cli/regulus-cli/build/libs/regulus-cli-0.2.0-SNAPSHOT.jar --help
+```
+
+Then scaffold a project against the modules you just published. Pass
+`--regulus-version`, because the CLI still defaults to `0.1.0`
+([#7](https://github.com/esploro-group/regulus/issues/7)):
+
+```bash
+java -jar platform/cli/regulus-cli/build/libs/regulus-cli-0.2.0-SNAPSHOT.jar init my-agent \
+    --dir .. \
+    --profiles=uk-gdpr --frameworks=iso-42001 \
+    --regulus-version=0.2.0-SNAPSHOT
+
+# The scaffold ships a gradlew shim that needs a system Gradle (8.5+) once:
+#   (cd ../my-agent && gradle wrapper)
+# Without a system Gradle, copy the wrapper from the Regulus clone:
+cp gradlew ../my-agent/ && cp -r gradle ../my-agent/
+cd ../my-agent && ./gradlew bootRun
+```
+
+The scaffolded build resolves Regulus from `mavenLocal()`. The app starts on
+port 8080; its `POST /chat` endpoint is a stub that echoes the request, and the
+ADK plugins do not run on it yet
+([#4](https://github.com/esploro-group/regulus/issues/4)).
+
+## One-line installer (after the next release)
+
+!!! note
+    The installer downloads the latest GitHub Release, currently v0.2.1. That
+    jar's `regulus init` output does not build today (see the warning above).
+    It is still fine for `regulus audit verify` and `regulus doctor`.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/esploro-group/regulus/main/install.sh | sh
@@ -37,22 +85,12 @@ Optionally, drop a shell function in your profile:
 regulus() { java -jar "$HOME/regulus-cli.jar" "$@"; }
 ```
 
-## Build from source
+## Through Gradle (after the plugin is published)
 
-If you're already in the Regulus repo:
-
-```bash
-git clone https://github.com/esploro-group/regulus.git
-cd regulus
-./gradlew :platform:cli:regulus-cli:shadowJar
-
-# Run the freshly-built jar:
-java -jar platform/cli/regulus-cli/build/libs/regulus-cli-*.jar --version
-```
-
-Useful when you want to test pre-release behaviour or contribute back.
-
-## Through Gradle (no CLI install needed)
+!!! note
+    The `group.esploro.compliance` plugin is not on the Gradle Plugin Portal
+    yet, so the snippet below will not resolve today. Use the CLI built from
+    source instead.
 
 Inside an existing Gradle project, apply the Regulus plugin and use the
 equivalent task:
@@ -78,10 +116,10 @@ Produces identical output to `regulus init`.
 ## Requirements
 
 - **Java 21+** for both the CLI and the scaffolded projects.
-- **Gradle** is required to actually run the scaffolded project (the CLI
-  generates the project; `./gradlew bootRun` runs it). The scaffold's
-  `gradlew` shim defers to your system `gradle`; run `gradle wrapper`
-  once after scaffolding to materialise a project-local wrapper.
+- **Gradle** is required once to materialise the scaffolded project's
+  wrapper: the scaffold's `gradlew` shim defers to your system `gradle`, so
+  run `gradle wrapper` once after scaffolding. Without a system Gradle, copy
+  `gradlew` and `gradle/` from a Regulus clone, as shown above.
 
 ## Uninstall
 

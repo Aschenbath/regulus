@@ -2,7 +2,7 @@
 
 User-facing documentation for the Regulus platform, built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/).
 
-**Live site:** [docs.esploro.group/regulus](https://docs.esploro.group/regulus)
+**Live site:** not deployed yet ([#11](https://github.com/esploro-group/regulus/issues/11)). Read the Markdown under `docs/` on GitHub, or run `mkdocs serve` locally.
 
 ## Quick Start
 
@@ -105,7 +105,7 @@ public class Example {
 
 ## Deployment
 
-The documentation is published at [docs.esploro.group/regulus](https://docs.esploro.group/regulus).
+The site is configured for `docs.esploro.group/regulus/` (`site_url` in `mkdocs.yml`) but is not deployed yet; no workflow publishes it ([#11](https://github.com/esploro-group/regulus/issues/11)).
 
 ### GitHub Pages
 

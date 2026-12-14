@@ -53,7 +53,7 @@ public final class DoctorCommand implements Callable<Integer> {
             return 0;
         }
         System.out.println();
-        System.out.println("Some checks failed. See above. For details: https://docs.esploro.group/regulus/reference/cli/");
+        System.out.println("Some checks failed. See above. For details: https://github.com/esploro-group/regulus/blob/main/documentation/docs/reference/cli.md");
         return 1;
     }
 

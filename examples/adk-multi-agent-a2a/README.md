@@ -1,5 +1,12 @@
 # adk-multi-agent-a2a — Regulus envelope on A2A
 
+> **Status (December 2026):** the Regulus ADK plugins do not run inside an
+> agent yet ([#4](https://github.com/esploro-group/regulus/issues/4)), and RFC
+> 9421 signing of A2A calls is not implemented yet
+> ([#22](https://github.com/esploro-group/regulus/issues/22)). This
+> README describes the target behaviour; see
+> [Project status](../../documentation/docs/status.md).
+
 Two ADK agents — an `intake-agent` and a `decision-agent` — talking over the
 official ADK A2A (Agent-to-Agent) JSON-RPC protocol. Both wear the Regulus
 envelope, so every hop is policy-checked, redacted, audited, and respects the

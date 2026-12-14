@@ -2,67 +2,107 @@
 
 [![Java 21](https://img.shields.io/badge/Java-21-orange)](https://openjdk.org/projects/jdk/21/)
 [![ADK 1.2.0](https://img.shields.io/badge/Google%20ADK-1.2.0-blue)](https://github.com/google/adk-java)
-[![Docs](https://img.shields.io/badge/docs-docs.esploro.group-blueviolet)](https://docs.esploro.group/regulus)
+[![Docs](https://img.shields.io/badge/docs-in%20repo-blueviolet)](documentation/docs/index.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 # Where Google ADK ends, regulated builds begin.
 
-Google ADK ships AI agents. **Regulus ships AI agents your regulator
-accepts.**
+Regulus is a Java 21 compliance layer for Google's Agent Development Kit (ADK): regulation
+profiles, governance framework catalogues, a tamper-evident audit trail, GRC evidence adapters,
+and ADK plugins for policy, privacy, audit, kill switch, model risk and data residency.
 
-**[Website](https://regulus.esploro.group)** · **[Docs](https://docs.esploro.group/regulus/)** · **[GitHub](https://github.com/esploro-group/regulus)**
+**[Docs](documentation/docs/index.md)** · **[Project status](documentation/docs/status.md)** · **[Roadmap board](https://github.com/orgs/esploro-group/projects/1)** · **[Discussions](https://github.com/esploro-group/regulus/discussions)**
+
+The docs are Markdown under [`documentation/docs/`](documentation/docs/) and render on GitHub.
+The hosted docs site is not deployed yet ([#11](https://github.com/esploro-group/regulus/issues/11)).
 
 ---
 
-## 60s · 5min · 15min
+## Status (December 2026)
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                                                                     │
-│   60s   regulus init my-agent --profiles=eu-ai-act,uk-gdpr,fca-sysc │
-│                                --frameworks=nist-ai-rmf,iso-42001   │
-│                                                                     │
-│   5min  cd my-agent && gradle wrapper && ./gradlew bootRun          │
-│                                                                     │
-│   15min hit /chat → see policy + privacy + audit + GRC envelope     │
-│                                                                     │
-└─────────────────────────────────────────────────────────────────────┘
-```
+Regulus is pre-1.0 and not yet published to Maven Central. Some of what the design describes is
+built and tested; some is not wired up yet. Please read this before evaluating it.
 
-That's the funnel. Three checkpoints, no slides.
+**Works today, with tests**
 
-## 60s — scaffold
+- 10 regulation profiles (EU AI Act, GDPR, UK GDPR, DORA, NIS2, FCA SYSC, PRA SS1/23 and SS2/21,
+  NHS DSPT, EHDS) and 6 governance framework catalogues with a Statement of Applicability generator.
+  Clause citations are under domain review ([#14](https://github.com/esploro-group/regulus/issues/14),
+  [#15](https://github.com/esploro-group/regulus/issues/15)).
+- The decision logic behind the controls: `DefaultPolicyEngine`, the PII patterns in
+  `BuiltInPatterns`, `KillSwitchStore`, `ModelRegistry`, `AuditSink`.
+- SHA-256 hash-chained audit events and the offline verifier `regulus audit verify`.
+- Canonical `Identity` model, OIDC adapter and identity-gated dual control in the kill-switch module.
+- ADK service wrappers that check data residency at construction, the retention event compactor,
+  and `RegulusComplianceBaseComputer`.
+- GRC evidence adapters (ServiceNow IRM, OneTrust, MetricStream, webhook, Kafka, stdout). Unit
+  tests cover construction and the stdout and webhook paths, not live vendor APIs.
+- The CLI (`regulus init`, `regulus doctor`, `regulus audit verify`) and the Gradle plugin tasks.
+
+**Not wired up yet**
+
+- **The six ADK plugins do not run inside an agent.** None of them overrides an ADK callback, and
+  nothing registers them with an ADK `Runner`, so an agent behaves the same with or without
+  Regulus today. Tracked in [#4](https://github.com/esploro-group/regulus/issues/4).
+- RFC 9421 signing for cross-org A2A calls: `HttpMessageSignatureSigner.sign()` and `verify()`
+  throw ([#22](https://github.com/esploro-group/regulus/issues/22)).
+- Per-event signatures on the audit chain: the chain records a key id but does not sign
+  ([#23](https://github.com/esploro-group/regulus/issues/23)).
+
+**Not published yet**
+
+- Maven Central (`group.esploro:*`), the Gradle Plugin Portal (`group.esploro.compliance`) and a
+  GHCR demo image. Until the first release, build from source (below). See
+  [#6](https://github.com/esploro-group/regulus/issues/6) and [RELEASING.md](RELEASING.md).
+
+## Quickstart: build from source
+
+You need JDK 21 and git. No local JDK? Every Gradle command below also runs in Docker; see
+[AGENTS.md](AGENTS.md).
 
 ```bash
-# Install the CLI:
-curl -fsSL https://raw.githubusercontent.com/esploro-group/regulus/main/install.sh | sh
+# 1. Build Regulus, run the tests (as CI does) and install the modules into ~/.m2
+git clone https://github.com/esploro-group/regulus.git
+cd regulus
+./gradlew --no-daemon build -x :platform:core:regulus-ai-persistence:test
+./gradlew publishToMavenLocal
 
-# Scaffold a compliant ADK agent:
-regulus init my-agent \
+# 2. Run the CLI you just built
+java -jar platform/cli/regulus-cli/build/libs/regulus-cli-0.2.0-SNAPSHOT.jar --help
+
+# 3. Scaffold a project. --regulus-version is needed until the CLI defaults to the build version (#6, #7)
+java -jar platform/cli/regulus-cli/build/libs/regulus-cli-0.2.0-SNAPSHOT.jar init my-agent \
+    --dir .. \
     --profiles=eu-ai-act,uk-gdpr,fca-sysc \
     --frameworks=nist-ai-rmf,iso-42001 \
-    --grc-adapter=stdout
+    --grc-adapter=stdout \
+    --regulus-version=0.2.0-SNAPSHOT
+
+# 4. Give the scaffold a Gradle wrapper and run it.
+#    With Gradle 8.5+ installed: (cd ../my-agent && gradle wrapper)
+#    Without it, copy the wrapper from this repository:
+cp gradlew ../my-agent/ && cp -r gradle ../my-agent/
+cd ../my-agent && ./gradlew bootRun
 ```
 
-Output:
+The scaffold resolves Regulus from `mavenLocal()`, which is why step 1 publishes there.
 
-```
-✓ created my-agent/ with 12 files
-  build.gradle.kts · settings.gradle.kts · gradle.properties · .gitignore
-  README.md · gradlew · gradlew.bat
-  src/main/java/com/example/agent/{AgentApplication.java, ChatController.java}
-  src/main/resources/{application.yaml, logback.xml}
+What you will see today: the app starts on port 8080, and the logs show the earlier Spring-path
+components (policy guards, privacy filter chain, kill-switch interceptor, audit logger) being
+created. `POST /chat` is a stub that echoes the request; it does not call a model, and no ADK
+plugin runs on it yet ([#4](https://github.com/esploro-group/regulus/issues/4)). The scaffold
+compiles and starts; it is a starting point for wiring an ADK agent, not a working compliant
+agent yet.
 
-Next: cd my-agent && gradle wrapper && ./gradlew bootRun
-```
-
-Don't want to install a CLI? Same thing through Gradle:
+To see a control that works end to end, try the audit chain verifier:
 
 ```bash
-./gradlew initRegulusAgent -PagentName=my-agent \
-    -Pprofiles=eu-ai-act,uk-gdpr,fca-sysc \
-    -Pframeworks=nist-ai-rmf,iso-42001
+java -jar platform/cli/regulus-cli/build/libs/regulus-cli-0.2.0-SNAPSHOT.jar audit verify --help
 ```
+
+The released CLI (`install.sh`, v0.2.1) predates the move to `group.esploro`: it scaffolds
+`com.neullabs` coordinates that were never published, so a project it creates will not build.
+Use the CLI built from source until the next release.
 
 ## The gap, in one paragraph
 
@@ -70,13 +110,16 @@ ADK ships a capable AI agent runtime. **It doesn't ship the audit trail
 your auditor demands, the retention schedule your DPO signs off on, the
 kill switch your runbook exercises, the model-risk tier your second line
 assesses, or the framework-mapped evidence your GRC tool catalogues.**
-Writing those properly is a quarter of engineering time. Writing them
+Writing those properly takes real engineering time. Writing them
 badly is worse than not doing it at all — a bad audit trail is a
-discoverable artefact in an enforcement action. Regulus is the bridge.
+discoverable artefact in an enforcement action. Regulus aims to be the bridge.
 
-[**→ Why Regulus** — the full version of this story](https://docs.esploro.group/regulus/why-regulus/)
+[**→ Why Regulus** — the full version of this story](documentation/docs/why-regulus.md)
 
-## Before / after
+## Before / after (target design)
+
+> This section shows the configuration Regulus is designed around. The YAML is read today, but the
+> plugins it configures do not yet act on agent calls ([#4](https://github.com/esploro-group/regulus/issues/4)).
 
 Plain ADK — works, but produces no audit trail:
 
@@ -90,14 +133,14 @@ public class App {
 }
 ```
 
-ADK + Regulus — same agent, with policy + privacy + audit + kill switch +
+ADK + Regulus — the intent is the same agent, with policy + privacy + audit + kill switch +
 model risk + residency + framework-mapped GRC evidence:
 
 ```java
 @SpringBootApplication
 public class App {
     public static void main(String[] args) { SpringApplication.run(App.class, args); }
-    // Regulus plugins auto-register via application.yaml. No additional code.
+    // Intended: Regulus plugins register from application.yaml. Not wired yet (#4).
 }
 ```
 
@@ -115,9 +158,11 @@ regulus:
     model-risk:  { tenant-tier: STANDARD }
 ```
 
-[**→ Show me — the diff** with audit-event sample](https://docs.esploro.group/regulus/show-me/)
+[**→ Show me — the diff** with audit-event sample](documentation/docs/show-me.md)
 
-## What the auditor sees
+## What the auditor should see
+
+The target shape of one audit event:
 
 ```json
 {
@@ -142,110 +187,110 @@ regulus:
 }
 ```
 
-That JSON has the regulation citation, the ISO 42001 control id, the
-SMF attribution, the redactions, the outcome — **plus the tenant, the
-jurisdiction, the IdP adapter that authenticated the caller, and the
-hash chain that makes the trail tamper-evident** — all in one event.
-Your 2L attests from it. Your 3L reproduces it. Your DPO answers their
-SAR from it. Your security architect verifies the chain offline with
-`regulus audit verify`. None of which works one hour ago.
+The idea is one event that carries the regulation citation, the ISO 42001 control id, the SMF
+attribution, the redactions and the outcome, plus the tenant, the jurisdiction, the identity
+adapter that authenticated the caller, and the hash chain that makes the trail tamper-evident.
 
-## What you get
+Today no code path emits this event from an agent call, because the audit plugin does not run yet
+([#4](https://github.com/esploro-group/regulus/issues/4)). The hash-chain part works now:
+`HashChainAuditChain` seals events and `regulus audit verify` checks a chain offline.
+
+## What is in the box
 
 - **Canonical identity plane** — one `Principal` + `Claims` shape; OIDC adapter included, SAML / mTLS / service-account JWT via the `IdentityAdapter` SPI.
-- **6 ADK `BasePlugin`s** — policy, privacy, audit, kill switch, model risk, residency. (Plus a leading `RegulusIdentityExpiryGuard` for token-expiry enforcement.)
-- **6 ADK service extensions** — Vertex + Firestore sessions/memory, GCS artifact, retention compactor, computer-use, plus A2A envelope with RFC 9421 HTTP Message Signatures for cross-org calls.
-- **Opt-in audit integrity** — SHA-256 hash chain over every event, optional per-event signature, offline verifier (`regulus audit verify <chain.jsonl>`).
+- **6 ADK `BasePlugin` classes** — policy, privacy, audit, kill switch, model risk, residency, plus `RegulusIdentityExpiryGuard`. The classes and their decision logic exist; the ADK callbacks are not implemented yet ([#4](https://github.com/esploro-group/regulus/issues/4)).
+- **ADK service extensions** — Vertex + Firestore sessions/memory, GCS artifact, retention compactor, computer-use, plus an A2A envelope. RFC 9421 signing for cross-org calls is in progress ([#22](https://github.com/esploro-group/regulus/issues/22)).
+- **Opt-in audit integrity** — SHA-256 hash chain over every event and an offline verifier (`regulus audit verify <chain.jsonl>`). Per-event signatures are in progress ([#23](https://github.com/esploro-group/regulus/issues/23)).
 - **10 regulation profiles** — EU AI Act, GDPR, UK GDPR, DORA, NIS2, FCA SYSC, PRA SS1/23 + SS2/21, NHS DSPT, EHDS.
-- **6 governance frameworks** — NIST AI RMF + 600-1 GenAI Profile + planned Q4 2026 Agent Interop Profile, ISO/IEC 42001 (with SoA generator), ISO/IEC 23894, ISO/IEC 23053.
-- **4 GRC adapters** — ServiceNow IRM, OneTrust AI Governance, MetricStream, generic HMAC-signed webhook.
+- **6 governance frameworks** — NIST AI RMF + 600-1 GenAI Profile + a stub for the planned NIST Agent Interoperability Profile (categories from the concept note only), ISO/IEC 42001 (with SoA generator), ISO/IEC 23894, ISO/IEC 23053.
+- **GRC adapters** — ServiceNow IRM, OneTrust AI Governance, MetricStream, generic HMAC-signed webhook, Kafka, stdout.
 - **CLI + Gradle plugin** — scaffold, doctor, compliance scan, coverage matrix, audit verify.
 
 Full mapping (regulation × framework × control × ADK hook) at the
-[coverage matrix](https://docs.esploro.group/regulus/compliance/coverage-matrix/).
+[coverage matrix](documentation/docs/compliance/coverage-matrix.md). The ADK hook column
+describes the design; see the status above.
 
-## Built for regulated enterprises
+## Designed for regulated enterprises
 
-Every choice in the platform anticipates the questions a CISO, a head of
-internal audit, or an external assessor will ask on day one.
+These are the design goals. Where a piece is not built yet, it says so.
 
-- **Enterprise SSO from day one.** Your IdP — Okta, Auth0, Keycloak,
+- **Enterprise SSO.** Your IdP — Okta, Auth0, Keycloak,
   ADFS, an in-house mTLS scheme — plugs in as an `IdentityAdapter` that
-  mints a canonical `Identity`. OIDC ships out of the box; SAML and
-  mTLS adapters are tens of lines. Regulus refuses to be your IdP — it
+  mints a canonical `Identity`. OIDC ships in the box; SAML and
+  mTLS adapters are yours to write against the SPI. Regulus refuses to be your IdP — it
   consumes the result.
 - **Multi-tenant + multi-jurisdiction by design.** `tenantId` and
-  `jurisdiction` are first-class claims on every audit event and every
-  policy decision. The same deployment handles EU-only traffic,
-  UK-only traffic, and EU+UK composite tenants without code changes.
+  `jurisdiction` are first-class claims on the identity model and the
+  audit schema, so EU-only, UK-only and EU+UK composite tenants can share
+  a deployment.
 - **Tamper-evident audit trail.** Opt-in `regulus.ai.observability.audit.integrity.enabled=true`
   switches on a SHA-256 hash chain. Auditors verify the chain offline
   against a copy of the log; mutation, reorder, or gaps fail
   verification.
-- **Signed cross-org A2A calls.** When agents from different
-  organisations collaborate, outbound JSON-RPC envelopes are signed
-  with RFC 9421 HTTP Message Signatures over method, target URI, body
-  digest, tenant id, and correlation id. Replay protection via nonce
-  + timestamp window. The inbound side reconstructs the caller's
-  Identity from the verified envelope before any policy guard runs.
+- **Signed cross-org A2A calls (in progress).** The design signs outbound
+  JSON-RPC envelopes with RFC 9421 HTTP Message Signatures over method,
+  target URI, body digest, tenant id and correlation id, with nonce +
+  timestamp replay protection. The SPI is in place; the signer is not
+  implemented yet ([#22](https://github.com/esploro-group/regulus/issues/22)).
 - **Identity-backed dual control.** Kill-switch activation and
   approval gate on `Identity` roles (`regulus.killswitch.requester /
   .approver / .emergency`), with approver-distinctness enforced on
   `Principal.id` so two distinct subjects are required — not two
-  distinct typed names.
-- **Clear security model + threat model.** What Regulus defends
-  against, what it doesn't, where the trust boundaries are, what
-  happens when each one breaks — all documented at
-  [Security architecture](https://docs.esploro.group/regulus/advanced/security-architecture/).
-
-The architecture is one canonical primitive with replaceable adapters,
-not a grab-bag of per-protocol code paths. That is what keeps the
-compliance story coherent as the protocol mix shifts under you.
+  distinct typed names. This lives in the kill-switch module; the ADK
+  kill-switch plugin does not call it yet ([#4](https://github.com/esploro-group/regulus/issues/4)).
+- **Security model + threat model.** What Regulus defends
+  against, what it doesn't, and where the trust boundaries are:
+  [Security architecture](documentation/docs/advanced/security-architecture.md).
 
 ## Choose your path
 
 | You are… | Start here |
 |---|---|
-| **An engineer** new to Regulus | [Why Regulus](https://docs.esploro.group/regulus/why-regulus/) → [Show me](https://docs.esploro.group/regulus/show-me/) → [Install the CLI](https://docs.esploro.group/regulus/getting-started/install-cli/) |
-| **A security architect / enterprise IT** | [Security model](https://docs.esploro.group/regulus/concepts/security-model/) → [Security architecture](https://docs.esploro.group/regulus/advanced/security-architecture/) → [Production hardening](https://docs.esploro.group/regulus/advanced/production-hardening/) |
-| **A governance leader** (CISO / CAIO / CRO / 2L / 3L) | [Governance overview](https://docs.esploro.group/regulus/governance/) → [Three Lines of Defence](https://docs.esploro.group/regulus/governance/three-lines/) → [GRC integration](https://docs.esploro.group/regulus/governance/grc/) |
-| **Preparing for ISO 42001 certification** | [ISO/IEC 42001](https://docs.esploro.group/regulus/governance/frameworks/iso-42001/) → [Audit walkthrough](https://docs.esploro.group/regulus/compliance/audit-walkthrough/) → [Program operating model](https://docs.esploro.group/regulus/governance/program-operating-model/) |
-| **New to regulatory vocabulary** | [Concepts → What is regtech?](https://docs.esploro.group/regulus/concepts/regtech-intro/) → [Concepts → What is AI governance?](https://docs.esploro.group/regulus/concepts/ai-governance-intro/) → [Glossary](https://docs.esploro.group/regulus/concepts/glossary/) |
+| **An engineer** new to Regulus | [Project status](documentation/docs/status.md) → [Why Regulus](documentation/docs/why-regulus.md) → [Install the CLI](documentation/docs/getting-started/install-cli.md) |
+| **A contributor** | [CONTRIBUTING.md](CONTRIBUTING.md) → [AGENTS.md](AGENTS.md) → [good first issues](https://github.com/esploro-group/regulus/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) |
+| **A security architect / enterprise IT** | [Security model](documentation/docs/concepts/security-model.md) → [Security architecture](documentation/docs/advanced/security-architecture.md) → [Production hardening](documentation/docs/advanced/production-hardening.md) |
+| **A governance leader** (CISO / CAIO / CRO / 2L / 3L) | [Governance overview](documentation/docs/governance/index.md) → [Three Lines of Defence](documentation/docs/governance/three-lines/index.md) → [GRC integration](documentation/docs/governance/grc/index.md) |
+| **Preparing for ISO 42001 certification** | [ISO/IEC 42001](documentation/docs/governance/frameworks/iso-42001.md) → [Audit walkthrough](documentation/docs/compliance/audit-walkthrough.md) → [Program operating model](documentation/docs/governance/program-operating-model.md) |
+| **New to regulatory vocabulary** | [What is regtech?](documentation/docs/concepts/regtech-intro.md) → [What is AI governance?](documentation/docs/concepts/ai-governance-intro.md) → [Glossary](documentation/docs/concepts/glossary.md) |
 
-## How it plugs into ADK
+## How it is meant to plug into ADK
 
-Every Regulus control is a `com.google.adk.plugins.BasePlugin`. Built on
-ADK's official extension contract — not Spring AOP, not bytecode
-rewriting:
+Each Regulus control is designed as a `com.google.adk.plugins.BasePlugin`, built on
+ADK's extension contract rather than Spring AOP or bytecode rewriting. The "Today" column
+says what the code does now.
 
-| ADK seam | Regulus implementation |
-|---|---|
-| Inbound HTTP / Spring SecurityContext | `OidcSecurityContextFilter` → `IdentityAdapter` → `IdentityHolder` (canonical Identity bound before any callback fires) |
-| `BeforeAgentCallback` | `RegulusKillSwitchPlugin`, `RegulusDataResidencyPlugin` |
-| `BeforeModelCallback` | `RegulusIdentityExpiryGuard` (first), `RegulusPolicyPlugin`, `RegulusPrivacyPlugin` (mutating), `RegulusModelRiskPlugin` |
-| `AfterModelCallback` | `RegulusPrivacyPlugin` (re-redact), `RegulusAuditPlugin` (chain-sealed when integrity enabled) |
-| `BeforeToolCallback` | `RegulusPolicyPlugin`, `RegulusModelRiskPlugin` (for code executors) |
-| `ToolConfirmation` | Kill-switch dual control (Identity-gated), vulnerable-customer HITL, Art. 22 safeguards |
-| `EventCompactor` | `RegulusRetentionEventCompactor` (regulation-aware retention) |
-| `SessionService` / `MemoryService` / `ArtifactService` | `Regulus*` variants with residency at construction |
-| A2A `RemoteA2AAgent` / `AgentExecutor` | `regulus-ai-adk-a2a` envelope with `A2ARequestSigner` (RFC 9421) for cross-org calls |
-| `BaseComputer` | `RegulusComplianceBaseComputer` (Google flagged as needs-impl) |
+| ADK seam | Regulus implementation | Today |
+|---|---|---|
+| Inbound HTTP / Spring SecurityContext | `OidcSecurityContextFilter` → `IdentityAdapter` → `IdentityHolder` (canonical Identity bound before any callback fires) | Implemented |
+| `BeforeAgentCallback` | `RegulusKillSwitchPlugin`, `RegulusDataResidencyPlugin` | Not yet ([#4](https://github.com/esploro-group/regulus/issues/4)) |
+| `BeforeModelCallback` | `RegulusIdentityExpiryGuard` (first), `RegulusPolicyPlugin`, `RegulusPrivacyPlugin` (mutating), `RegulusModelRiskPlugin` | Not yet ([#4](https://github.com/esploro-group/regulus/issues/4)) |
+| `AfterModelCallback` | `RegulusPrivacyPlugin` (re-redact), `RegulusAuditPlugin` (chain-sealed when integrity enabled) | Not yet ([#4](https://github.com/esploro-group/regulus/issues/4)) |
+| `BeforeToolCallback` | `RegulusPolicyPlugin`, `RegulusModelRiskPlugin` (for code executors) | Not yet ([#4](https://github.com/esploro-group/regulus/issues/4)) |
+| `ToolConfirmation` | Kill-switch dual control (Identity-gated), vulnerable-customer HITL, Art. 22 safeguards | Not yet ([#4](https://github.com/esploro-group/regulus/issues/4)) |
+| `EventCompactor` | `RegulusRetentionEventCompactor` (regulation-aware retention) | Implemented |
+| `SessionService` / `MemoryService` / `ArtifactService` | `Regulus*` variants with residency at construction | Implemented |
+| A2A `RemoteA2AAgent` / `AgentExecutor` | `regulus-ai-adk-a2a` envelope with `A2ARequestSigner` (RFC 9421) for cross-org calls | Envelope implemented; signing not yet ([#22](https://github.com/esploro-group/regulus/issues/22)) |
+| `BaseComputer` | `RegulusComplianceBaseComputer` | Implemented |
 
-`ToolConfirmation` is Google's HITL primitive. Regulus' dual control uses
-exactly that mechanism — same shape, no special-case API for users to
-learn.
+`ToolConfirmation` is Google's HITL primitive. Regulus' dual control is designed to use
+exactly that mechanism — same shape, no special-case API for users to learn.
 
 ## Distribution
 
-- **GitHub Releases** — `regulus-cli.jar` (current: v0.2.1).
-- **Maven Central** — `group.esploro:*`. Not published yet; see [RELEASING.md](RELEASING.md).
-- **Gradle Plugin Portal** — `group.esploro.compliance`. Not published yet.
-- **GitHub Container Registry** — `ghcr.io/esploro-group/regulus-adk-demo`.
+- **GitHub Releases** — `regulus-cli.jar` (latest: v0.2.1). That jar predates the move to
+  `group.esploro`, and the projects it scaffolds do not build (see Quickstart above).
+- **Maven Central** — `group.esploro:*`. Not published yet; see [RELEASING.md](RELEASING.md) and
+  [#6](https://github.com/esploro-group/regulus/issues/6). Use `./gradlew publishToMavenLocal` meanwhile.
+- **Gradle Plugin Portal** — `group.esploro.compliance`. Not published yet. Until it is, use the
+  CLI built from source rather than the plugin's `initRegulusAgent` task.
+- **GitHub Container Registry** — `ghcr.io/esploro-group/regulus-adk-demo`. Not published yet.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). New controls ship as `BasePlugin`
-implementations; compliance docs follow the
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). Open work is on the
+[roadmap board](https://github.com/orgs/esploro-group/projects/1); small, self-contained tasks are
+labelled [`good first issue`](https://github.com/esploro-group/regulus/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+New controls ship as `BasePlugin` implementations; compliance docs follow the
 [regtech-explainer template](docs/decisions/ADR-009-regtech-as-product-docs.md).
 
 ## License
@@ -254,11 +299,7 @@ implementations; compliance docs follow the
 
 ---
 
-Built to ADK's official extension contract. Not endorsed by Google — we
-picked the seams they ship.
-
-Shipped 20 March 2026, ten days ahead of ADK Java 1.0 GA. Tracking ADK
-releases since.
+Built to ADK's official extension contract. Not endorsed by Google.
 
 ## Part of Esploro
 

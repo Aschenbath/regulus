@@ -18,8 +18,8 @@ public class ChatController {
     public Map<String, Object> chat(
             @RequestHeader(value = "X-Purpose-Code", required = false) String purposeCode,
             @RequestBody Map<String, Object> body) {
-        // The Regulus plugins fire on the ADK App; this stub just echoes the
-        // request so the audit trail can demonstrate redaction + attribution.
+        // Stub: echoes the request. Replace with a call to your ADK agent's
+        // Runner. Regulus plugins do not act on this endpoint yet (issue #4).
         return Map.of(
                 "received", body,
                 "purpose_code", purposeCode == null ? "missing" : purposeCode,

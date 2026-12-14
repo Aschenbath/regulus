@@ -1,5 +1,11 @@
 # BOM coordinates
 
+!!! warning "Not published yet"
+    Regulus is not on Maven Central or the Gradle Plugin Portal yet. Build from
+    source and run `./gradlew publishToMavenLocal`, add `mavenLocal()` to your
+    repositories, and use version `0.2.0-SNAPSHOT` instead of the version shown
+    below. See [Install the CLI](../getting-started/install-cli.md) and [#6](https://github.com/esploro-group/regulus/issues/6).
+
 The Regulus BOM pins versions for every Regulus module plus the ADK
 versions Regulus is tested against.
 

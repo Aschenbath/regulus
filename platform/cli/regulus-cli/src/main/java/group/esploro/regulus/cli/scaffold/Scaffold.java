@@ -151,7 +151,7 @@ public final class Scaffold {
         System.out.println("Next steps:");
         System.out.println("  cd " + target.getFileName() + " && gradle wrapper && ./gradlew bootRun");
         System.out.println();
-        System.out.println("Docs:   https://docs.esploro.group/regulus");
+        System.out.println("Docs:   https://github.com/esploro-group/regulus/tree/main/documentation/docs");
         System.out.println("Issues: https://github.com/esploro-group/regulus/issues");
     }
 }

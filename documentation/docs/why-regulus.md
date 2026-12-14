@@ -1,5 +1,10 @@
 # Why Regulus
 
+!!! note "Status"
+    Some capabilities described here are not built yet, notably the ADK plugin
+    callbacks ([#4](https://github.com/esploro-group/regulus/issues/4)) and RFC 9421 signing ([#22](https://github.com/esploro-group/regulus/issues/22)). See
+    [Project status](status.md).
+
 **Where Google ADK ends, regulated builds begin.**
 
 ADK ships AI agents. Regulus ships AI agents your regulator accepts.

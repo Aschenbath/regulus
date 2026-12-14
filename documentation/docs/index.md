@@ -2,27 +2,43 @@
 
 **Where Google ADK ends, regulated builds begin.**
 
-Google ADK ships AI agents. Regulus ships AI agents your regulator
-accepts.
+A Java 21 compliance layer for Google's Agent Development Kit (ADK):
+regulation profiles, governance framework catalogues, a tamper-evident
+audit trail, GRC evidence adapters, and ADK plugins for policy, privacy,
+audit, kill switch, model risk and data residency.
+
+!!! warning "Status: pre-1.0, not published yet"
+    Regulus is not on Maven Central yet, and the ADK plugins do not run
+    inside an agent yet ([#4](https://github.com/esploro-group/regulus/issues/4)).
+    Parts of this site describe the target design. Read
+    [Project status](status.md) first: it lists what works today, what is
+    in progress, and the issue tracking each gap.
 
 ---
 
-## 60s · 5min · 15min
+## Try it
 
 ```
-60s   regulus init my-agent --profiles=eu-ai-act,uk-gdpr,fca-sysc
-                            --frameworks=nist-ai-rmf,iso-42001
+1. git clone https://github.com/esploro-group/regulus.git && cd regulus
+   ./gradlew build -x :platform:core:regulus-ai-persistence:test
+   ./gradlew publishToMavenLocal
 
-5min  cd my-agent && gradle wrapper && ./gradlew bootRun
+2. java -jar platform/cli/regulus-cli/build/libs/regulus-cli-0.2.0-SNAPSHOT.jar \
+     init my-agent --dir .. --profiles=eu-ai-act,uk-gdpr,fca-sysc \
+     --frameworks=nist-ai-rmf,iso-42001 --regulus-version=0.2.0-SNAPSHOT
 
-15min hit /chat → see policy + privacy + audit + GRC envelope
+3. cp gradlew ../my-agent/ && cp -r gradle ../my-agent/
+   cd ../my-agent && ./gradlew bootRun
 ```
 
-→ [**Install the CLI**](getting-started/install-cli.md) to make this real.
+The scaffolded app starts and serves a `POST /chat` stub. It is a starting
+point for wiring an ADK agent; the Regulus plugins do not act on it yet.
+
+→ [**Install the CLI**](getting-started/install-cli.md) for the details.
 
 → [**Why Regulus**](why-regulus.md) for the full story.
 
-→ [**Show me — the diff**](show-me.md) for the audit-event proof.
+→ [**Show me — the diff**](show-me.md) for the target audit event.
 
 ---
 
@@ -40,8 +56,9 @@ accepts.
 
 **Is:** A `BasePlugin` suite + service extensions + compliance profiles +
 governance frameworks + GRC adapters for ADK 1.x. Pure Java; Spring Boot
-starter optional. Distributes via Maven Central, Gradle Plugin Portal,
-and a single-binary CLI.
+starter optional. Intended to ship via Maven Central, the Gradle Plugin
+Portal and a single-binary CLI; today, build it from source
+([Project status](status.md)).
 
 **Isn't:** A replacement for ADK, a no-code agent builder, an LLM
 provider, a legal opinion, or a substitute for your DPO / SMF holder /
@@ -51,7 +68,8 @@ clinical safety officer.
 
 A rough table for a senior backend engineer with no prior regtech, no
 existing tooling. The point isn't the precision — it's the **visibility
-of the unbuilt cost**.
+of the unbuilt cost**. The Regulus column is the target design; see
+[Project status](status.md) for which rows are wired up today.
 
 | Control | Build it yourself | Regulus |
 |---|---|---|

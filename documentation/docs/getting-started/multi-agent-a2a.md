@@ -1,5 +1,15 @@
 # Multi-agent with A2A
 
+!!! warning "Status"
+    Regulus is not on Maven Central or the Gradle Plugin Portal yet. Build from
+    source and run `./gradlew publishToMavenLocal`, add `mavenLocal()` to your
+    repositories, and use version `0.2.0-SNAPSHOT` instead of the version shown
+    below. See [Install the CLI](install-cli.md) and [#6](https://github.com/esploro-group/regulus/issues/6).
+
+    The A2A envelope types exist, but RFC 9421 signing is not implemented yet:
+    `HttpMessageSignatureSigner.sign()` and `verify()` throw. Tracked in
+    [#22](https://github.com/esploro-group/regulus/issues/22); see [Project status](../status.md).
+
 Two ADK agents talking over A2A, with the Regulus envelope on every hop.
 
 ## Why this matters

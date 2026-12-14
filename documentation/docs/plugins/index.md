@@ -1,5 +1,12 @@
 # Plugins
 
+!!! warning "Status: not wired into ADK yet"
+    The six plugin classes exist and hold their configuration, but none of them
+    overrides an ADK callback yet, and nothing registers them with an ADK `Runner`.
+    An agent behaves the same with or without them today. The pages in this section
+    describe the intended behaviour. Tracked in [#4](https://github.com/esploro-group/regulus/issues/4); see
+    [Project status](../status.md).
+
 Six `BasePlugin` implementations that comprise the Regulus compliance plane.
 Each is a pure ADK citizen — no Spring requirement, no AOP magic, no
 parallel runtime. They compose into ADK's `App` builder.

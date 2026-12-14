@@ -1,5 +1,14 @@
 # Your first compliant agent
 
+!!! warning "Status"
+    Regulus is not on Maven Central or the Gradle Plugin Portal yet. Build from
+    source and run `./gradlew publishToMavenLocal`, add `mavenLocal()` to your
+    repositories, and use version `0.2.0-SNAPSHOT` instead of the version shown
+    below. See [Install the CLI](install-cli.md) and [#6](https://github.com/esploro-group/regulus/issues/6).
+
+    The Regulus ADK plugins do not run inside an agent yet ([#4](https://github.com/esploro-group/regulus/issues/4)). See
+    [Project status](../status.md).
+
 You already have an ADK agent. This page shows how to drop Regulus in
 without ripping anything out.
 

@@ -13,7 +13,18 @@ API may change between minor versions.
   `group.esploro` (for example `group.esploro.regulus.compliance.ComplianceProfiles`
   and plugin id `group.esploro.compliance`). Nothing had been published under
   `com.neullabs`, so no artefact coordinates change for users of the v0.2.1 CLI jar.
-  Docs move to `docs.esploro.group/regulus/` and the site to `regulus.esploro.group`.
+  Docs move to `docs.esploro.group/regulus/` and the site to `regulus.esploro.group`
+  (neither is live yet; see #11).
+
+### Documentation
+
+- README and docs now state what works today and what does not: the ADK plugins do
+  not yet override ADK callbacks (#4), RFC 9421 A2A signing (#22) and per-event
+  audit signatures (#23) are not implemented, and nothing is on Maven Central yet.
+  New `documentation/docs/status.md` page; the quickstart now uses the build-from-source
+  and `publishToMavenLocal` route (#5, #6).
+- README, `install.sh`, the CLI and the scaffold template link to the docs on GitHub
+  until the docs site is deployed (#11).
 
 ## [0.2.1] — 2026-05-26
 

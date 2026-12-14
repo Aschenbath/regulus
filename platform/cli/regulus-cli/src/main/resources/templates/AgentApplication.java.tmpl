@@ -6,10 +6,10 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 /**
  * {{name}} — an ADK agent with Regulus' EU/UK compliance plane.
  *
- * <p>The Regulus Spring starter wires the configured plugins (policy,
- * privacy, audit, kill switch, model risk, residency) on the ADK App
- * during context initialisation. See application.yaml for the active
- * profiles and frameworks.
+ * <p>application.yaml holds the active profiles and frameworks. The Regulus
+ * ADK plugins (policy, privacy, audit, kill switch, model risk, residency)
+ * are not yet registered with an ADK Runner by the starter; see
+ * https://github.com/esploro-group/regulus/issues/4.
  */
 @SpringBootApplication
 public class AgentApplication {

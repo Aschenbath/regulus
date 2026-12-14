@@ -1,5 +1,10 @@
 # Gradle plugin (`group.esploro.compliance`)
 
+!!! warning "Not published yet"
+    The `group.esploro.compliance` plugin is not on the Gradle Plugin Portal yet,
+    so the `plugins {}` block below will not resolve. See [#6](https://github.com/esploro-group/regulus/issues/6) and
+    [Project status](../status.md).
+
 Apply:
 
 ```kotlin

@@ -1,5 +1,11 @@
 # adk-vertex-agent-engine-deploy — Regulus on Vertex AI Agent Engine
 
+> **Status (December 2026):** the Regulus ADK plugins do not run inside an
+> agent yet ([#4](https://github.com/esploro-group/regulus/issues/4)), so a
+> deployment built from this example has no Regulus controls in the agent path.
+> This README describes the target behaviour; see
+> [Project status](../../documentation/docs/status.md).
+
 `adk deploy` an agent to Vertex AI Agent Engine with Regulus baked in. This is
 the path most teams take to production after the quickstart.
 

@@ -1,5 +1,10 @@
 # Security model
 
+!!! note "Status"
+    RFC 9421 signing for A2A calls is not implemented yet ([#22](https://github.com/esploro-group/regulus/issues/22)), and
+    the ADK plugins do not run inside an agent yet ([#4](https://github.com/esploro-group/regulus/issues/4)). See
+    [Project status](../status.md).
+
 In regulated AI, "who is doing this?" is the first question every audit log
 answers — and "who" is not just a user ID. Without a clear model of the
 caller, the audit trail is a list of strings the inspector can't reconcile,

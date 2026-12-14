@@ -1,6 +1,14 @@
 # ADK quickstart
 
-From zero to a working ADK + Regulus agent in 10 minutes.
+!!! warning "Status"
+    Regulus is not on Maven Central or the Gradle Plugin Portal yet. Build from
+    source and run `./gradlew publishToMavenLocal`; the build file below then
+    resolves `0.2.0-SNAPSHOT` from `mavenLocal()`. See [Install the CLI](install-cli.md) and [#6](https://github.com/esploro-group/regulus/issues/6).
+
+    The Regulus ADK plugins do not run inside an agent yet ([#4](https://github.com/esploro-group/regulus/issues/4)), so the
+    agent below behaves the same as plain ADK. See [Project status](../status.md).
+
+From zero to an ADK + Regulus project in about 10 minutes.
 
 If you've never used ADK before, this page also covers the ADK basics.
 
@@ -25,11 +33,12 @@ java {
 
 repositories {
     mavenCentral()
+    mavenLocal() // until Regulus is on Maven Central; run ./gradlew publishToMavenLocal in a Regulus clone
 }
 
 dependencies {
     implementation("com.google.adk:google-adk:1.2.0")
-    implementation(platform("group.esploro:regulus-ai-bom:0.1.0"))
+    implementation(platform("group.esploro:regulus-ai-bom:0.2.0-SNAPSHOT")) // from mavenLocal() until released
     implementation("group.esploro:regulus-ai-adk-spring-boot-starter")
     implementation("org.springframework.boot:spring-boot-starter-web")
 }
@@ -89,15 +98,18 @@ class MyAgent {
 ./gradlew bootRun
 ```
 
-Startup logs show each Regulus plugin registering. Make a request and
-inspect the stdout audit lines.
+Today the app starts, but the Regulus ADK plugins are not registered with
+an ADK `Runner` and do not override any callback yet, so no audit lines
+appear for agent calls
+([#4](https://github.com/esploro-group/regulus/issues/4)).
 
-## What just happened
+## What this is meant to do
 
-In ~30 lines of code you got an ADK agent with policy guards, privacy
-redaction, audit emission, kill-switch readiness, model-risk gating, and
-residency-pinned to UK. Each control is a `BasePlugin` registered on the
-ADK `App` by the Spring auto-config.
+Once [#4](https://github.com/esploro-group/regulus/issues/4) lands, these
+~30 lines give you an ADK agent with policy guards, privacy redaction,
+audit emission, kill-switch readiness, model-risk gating, and residency
+pinned to the UK, each control a `BasePlugin` that the Spring
+auto-configuration hands to the ADK `Runner`.
 
 ## Next
 

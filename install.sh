@@ -68,4 +68,4 @@ esac
 echo "Verify:"
 echo "    $INSTALL_DIR/regulus --version"
 echo
-echo "Docs: https://docs.esploro.group/regulus"
+echo "Docs: https://github.com/esploro-group/regulus/tree/main/documentation/docs"

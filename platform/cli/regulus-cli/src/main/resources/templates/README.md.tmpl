@@ -14,8 +14,12 @@ See `src/main/resources/application.yaml` for the full configuration.
 
 ## Run
 
+Until Regulus is on Maven Central, this project resolves Regulus from
+`mavenLocal()`: run `./gradlew publishToMavenLocal` in a Regulus clone first.
+
 ```bash
-# One-time wrapper materialisation:
+# One-time wrapper materialisation (needs Gradle 8.5+ installed; or copy
+# gradlew and gradle/ from a Regulus clone):
 gradle wrapper
 
 # Run the agent:
@@ -31,15 +35,18 @@ curl -X POST http://localhost:8080/chat \
   -d '{"prompt": "hello"}'
 ```
 
-The audit event for the call will print to stdout. Every prompt routes
-through the configured Regulus plugins: policy guards → privacy
-redaction → kill switch → model risk → audit emission.
+`/chat` is a stub that echoes the request; replace it with a call to your
+ADK agent. The Regulus ADK plugins (policy guards → privacy redaction →
+kill switch → model risk → audit emission) are not wired into an ADK
+`Runner` yet, so they do not act on requests today. See
+https://github.com/esploro-group/regulus/issues/4.
 
 ## Next
 
-- [Regulus docs](https://docs.esploro.group/regulus)
-- [Plugin reference](https://docs.esploro.group/regulus/plugins/)
-- [Governance section](https://docs.esploro.group/regulus/governance/)
+- [Regulus docs](https://github.com/esploro-group/regulus/tree/main/documentation/docs)
+- [Project status](https://github.com/esploro-group/regulus/blob/main/documentation/docs/status.md)
+- [Plugin reference](https://github.com/esploro-group/regulus/tree/main/documentation/docs/plugins)
+- [Governance section](https://github.com/esploro-group/regulus/tree/main/documentation/docs/governance)
 
 ## License
 

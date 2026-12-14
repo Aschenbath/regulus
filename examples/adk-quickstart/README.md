@@ -1,5 +1,13 @@
 # adk-quickstart — Regulus on Google ADK in 10 minutes
 
+> **Status (December 2026):** this example compiles, but it does not
+> contain an ADK agent or `Runner` yet, and the Regulus ADK plugins do not
+> override any ADK callback yet, so the behaviour described below (redaction,
+> audit events, policy blocks, kill switch) does not happen today. Tracked in
+> [#4](https://github.com/esploro-group/regulus/issues/4); see
+> [Project status](../../documentation/docs/status.md). The startup lines shown
+> below are the target output.
+
 A Spring Boot app that runs a Gemini-backed ADK agent with the full Regulus
 compliance plane switched on. By the end of this walkthrough you will have:
 
