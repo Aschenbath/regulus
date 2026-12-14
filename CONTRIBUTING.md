@@ -88,7 +88,7 @@ git clone https://github.com/YOUR_USERNAME/regulus.git
 cd regulus
 
 # Add upstream remote
-git remote add upstream https://github.com/regulus-platform/regulus.git
+git remote add upstream https://github.com/esploro-group/regulus.git
 ```
 
 ### 2. DevContainer (Recommended)
@@ -111,7 +111,7 @@ If not using DevContainer:
 
 ```bash
 # Verify Java version
-java -version  # Should be 17+
+java -version  # Should be 21+
 
 # Build the project
 ./gradlew build
@@ -139,7 +139,7 @@ make run  # Starts LLM stub, vector DB, eval service, etc.
 
 ### Reporting Bugs
 
-1. Check if the bug has already been reported in [Issues](https://github.com/regulus-platform/regulus/issues)
+1. Check if the bug has already been reported in [Issues](https://github.com/esploro-group/regulus/issues)
 2. If not, create a new issue using the bug report template
 3. Include:
    - Clear title and description
@@ -150,7 +150,7 @@ make run  # Starts LLM stub, vector DB, eval service, etc.
 
 ### Suggesting Enhancements
 
-1. Check [existing enhancement requests](https://github.com/regulus-platform/regulus/issues?q=is%3Aissue+label%3Aenhancement)
+1. Check [existing enhancement requests](https://github.com/esploro-group/regulus/issues?q=is%3Aissue+label%3Aenhancement)
 2. Create a new issue using the feature request template
 3. Describe:
    - Use case and motivation
@@ -158,10 +158,32 @@ make run  # Starts LLM stub, vector DB, eval service, etc.
    - Alternatives considered
    - Impact on existing functionality
 
+### Finding and claiming an issue
+
+All open work is on the roadmap board: <https://github.com/orgs/esploro-group/projects/1>.
+Good places to start:
+
+- [`good first issue`](https://github.com/esploro-group/regulus/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22):
+  small, self-contained changes.
+- [`agent-ready`](https://github.com/esploro-group/regulus/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready):
+  scoped issues with file pointers and "Done when" criteria.
+- [`domain-review`](https://github.com/esploro-group/regulus/issues?q=is%3Aissue+is%3Aopen+label%3Adomain-review):
+  checks of a regulation profile or framework mapping against the source text. No code needed;
+  compliance and risk practitioners are very welcome here.
+- [`research`](https://github.com/esploro-group/regulus/issues?q=is%3Aissue+is%3Aopen+label%3Aresearch):
+  open questions where a write-up, notebook or prototype is a contribution.
+
+To claim an issue, leave a comment saying you are working on it. A maintainer will assign it to you.
+If you stop, say so in the issue so someone else can pick it up. If nobody has posted an update for
+two weeks, the issue is free to claim again. Questions are welcome in
+[Discussions](https://github.com/esploro-group/regulus/discussions).
+
+Build, test and layout notes for people and coding agents are in [AGENTS.md](AGENTS.md).
+
 ### Contributing Code
 
 1. **Find or create an issue** for the work
-2. **Comment on the issue** to let others know you're working on it
+2. **Comment on the issue** to claim it (see above)
 3. **Create a branch** following naming conventions:
    ```bash
    git checkout -b feature/REG-123-brief-description
@@ -464,7 +486,6 @@ Contributors don't need to worry about releases, but user-facing changes should 
 - **Documentation**: Check `docs/` first
 - **Discussions**: GitHub Discussions for questions
 - **Issues**: GitHub Issues for bugs and features
-- **Chat**: Slack channel (link in README)
 
 ## Recognition
 

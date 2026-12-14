@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Gap Closure Plan
-    url: https://github.com/your-org/regulus/blob/main/docs/planning/GAP_CLOSURE_PLAN.md
-    about: Full gap closure plan with implementation details
-  - name: Product Roadmap
-    url: https://github.com/your-org/regulus/blob/main/docs/planning/product-roadmap.md
-    about: High-level product roadmap and timelines
+  - name: Roadmap board
+    url: https://github.com/orgs/esploro-group/projects/1
+    about: All open work, with priority and size
+  - name: Questions and ideas
+    url: https://github.com/esploro-group/regulus/discussions
+    about: Ask in the Q&A category or propose an idea before opening an issue
