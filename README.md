@@ -323,11 +323,9 @@ New controls ship as `BasePlugin` implementations; compliance docs follow the
 <!-- contributors:start -->
 ## Contributors
 
-Thank you to everyone outside the core team who has landed a change:
+Thank you to everyone who has contributed:
 
-<a href="https://github.com/esploro-group/regulus/pulls?q=is%3Apr+is%3Amerged+author%3Aalvarotechdev" title="alvarotechdev"><img src="https://github.com/alvarotechdev.png?size=96" width="48" height="48" alt="alvarotechdev"></a>
-
-- [@alvarotechdev](https://github.com/alvarotechdev): [#39](https://github.com/esploro-group/regulus/pull/39)
+<a href="https://github.com/alvarotechdev" title="alvarotechdev"><img src="https://github.com/alvarotechdev.png?size=96" width="48" height="48" alt="alvarotechdev"></a>
 
 Want to join them? Pick a [good first issue](https://github.com/esploro-group/regulus/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee), comment to claim it, and see [CONTRIBUTING.md](CONTRIBUTING.md).
 <!-- contributors:end -->
