@@ -122,6 +122,9 @@ patterns via a `@Bean` that produces a `RegulusPrivacyPlugin` and rely on
 
 ## How to verify
 
+- Run `./gradlew :platform:core:regulus-ai-adk-plugins:test --tests '*PrivacyDocumentationTest'`
+  to check that the table lists exactly the built-in pattern enum names. A missing or stale row
+  fails the test with the differing names; the test does not validate each row's description.
 - Send a prompt containing `AB123456C` → audit shows
   `redactions: [NINO_1]`; the LLM gets the redacted form.
 - Add a synthetic NINO in the *response* (mock the model) → audit shows

@@ -38,6 +38,9 @@ dependencies {
 }
 
 tasks.test {
+    // Recheck the documented pattern catalogue when only the documentation changes.
+    inputs.file(rootProject.file("documentation/docs/plugins/privacy.md"))
+
     // Print each test so CI logs show which controls were exercised inside an ADK Runner.
     testLogging {
         events("passed", "skipped", "failed")
